@@ -1,4 +1,4 @@
-# Vendored from https://github.com/tpeulen/ptolib python/ptolib/pto.py -- v0.3.2-36-g81632e7 (81632e7d14179f4f9c4faa4c3da15e2f508d1d4f).
+# Vendored from https://github.com/tpeulen/ptolib python/ptolib/pto.py -- eafbc4b (eafbc4be444fc8f090569b49804bb9a9f17950bb).
 # Do not edit here: fix upstream and re-run scripts/vendor_py.sh.
 # SPDX-License-Identifier: MIT
 """PTO, Portable Tagged Objects: the reference implementation in Python.
@@ -48,7 +48,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, Iterable, Iterator, Optional, Union
 
-__version__ = "0.4.0"
+__version__ = "0.5.0"
 
 # --------------------------------------------------------------------------- #
 # Element IDs. Matroska's where the meaning matches, PTO's own in 0x1E54xxxx.
@@ -279,8 +279,11 @@ def crc32_ebml(data) -> int:
 
 def _read_element(buf, at: int) -> tuple[int, int, int]:
     """``(id, size, data_at)`` of the element starting at ``at``."""
-    element_id, id_width = read_id(buf, at)
-    size, size_width = read_size(buf, at + id_width)
+    try:
+        element_id, id_width = read_id(buf, at)
+        size, size_width = read_size(buf, at + id_width)
+    except IndexError:
+        raise ValueError(f"the element at {at} is cut off") from None
     return element_id, size, at + id_width + size_width
 
 
@@ -723,25 +726,39 @@ class PtoReader:
             named = places.get(key, set())
             return at not in named and bool(named & starts)
 
+        # Info, Tags, notes or cues that the index does not name were never
+        # committed. An index that names objects and none of these is not ours.
+        names_top = have_live and (bool(self._index_top) or not best_uids)
+        all_places = set().union(*places.values()) if places else set()
+
         for cid, csize, cdata, cat in self._children:
-            if cid in (ID_INFO, ID_TAGS, ID_PTO_ANNOTATIONS, ID_CUES) and superseded(-cid, cat):
+            if cid in (ID_INFO, ID_TAGS, ID_PTO_ANNOTATIONS, ID_CUES) and (
+                    superseded(-cid, cat) or (names_top and -cid not in places)):
                 continue
             if cid == ID_INFO:
                 self._read_info(cdata, cdata + csize)
             elif cid == ID_PTO_BANNER:
                 self.banner = _text(view, cdata, csize)
             elif cid == ID_ATTACHMENTS:
-                for aid, asize, adata, aat in _children(view, cdata, cdata + csize):
-                    if aid == ID_ATTACHED_FILE:
-                        obj = self._read_attached_file(aat)
-                        if obj is None or obj.uid == 0:
-                            continue
-                        if self._live_uids is not None and obj.uid not in self._live_uids:
-                            continue
-                        if superseded(obj.uid, cat):
-                            continue
-                        self._objects.append(obj)
-                        self._by_uid[obj.uid] = obj
+                try:
+                    files = [self._read_attached_file(aat)
+                             for aid, _, _, aat in _children(view, cdata, cdata + csize)
+                             if aid == ID_ATTACHED_FILE]
+                except (ValueError, IndexError):
+                    # Cut off by a session that died (writers up to 0.4.0),
+                    # if the index does not name it.
+                    if have_live and cat not in all_places:
+                        continue
+                    raise
+                for obj in files:
+                    if obj is None or obj.uid == 0:
+                        continue
+                    if self._live_uids is not None and obj.uid not in self._live_uids:
+                        continue
+                    if superseded(obj.uid, cat):
+                        continue
+                    self._objects.append(obj)
+                    self._by_uid[obj.uid] = obj
             elif cid == ID_TAGS:
                 self._read_tags(cdata, cdata + csize)
             elif cid == ID_PTO_ANNOTATIONS:
