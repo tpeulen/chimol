@@ -1,0 +1,9 @@
+# title: NPC (yeast PDB-IHM assembly)
+# note: Eightfold yeast assembly PDBDEV_00000010; structural reference only.
+delete all
+load npc_ihm_spoke.ihm.npz, yeast_npc
+set sphere_scale, 0.35
+spectrum molecule, lightblue_palecyan_palegreen_paleyellow_wheat_salmon_lightpink, yeast_npc
+orient yeast_npc
+instances yeast_npc, ring 8, [0,0,0]
+reset

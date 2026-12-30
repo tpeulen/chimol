@@ -1,0 +1,79 @@
+# title: T4L FRET network
+# note: A published labelling network: 17 positions, 99 measured distances.
+# A whole FRET experiment, on the structure it was measured on.
+#
+# The two-dye demo (`demo labelling`) shows what an accessible volume is. This
+# is the thing those clouds are *for*: a screening network. Seventeen labelling
+# positions on T4 lysozyme -- donor ("D") and acceptor ("A") variants of twelve
+# sites -- and ninety-nine measured inter-dye distances between them, each with
+# its Forster radius and its error bars. It is the network the T4L
+# open/closed conformational study was built on, and it ships here as the
+# fps.json it was distributed as (`t4l_network.fps.json`), with the structure
+# it was measured against (`t4l_3gun.pdb`, PDB entry 3GUN).
+#
+# Four views of one network, in order of what they cost.
+delete all
+load t4l_3gun.pdb
+bg_color white
+hide everything
+show cartoon, polymer
+color grey70, polymer
+orient
+
+# 1. WHERE the network touches the structure. Every labelled site as a sphere
+# on its attachment atom -- fifteen residues, twelve of them carrying both a
+# donor and an acceptor variant. Instant: it is a selection, not a simulation.
+select labelled, resi 5+8+19+22+36+44+55+60+69+70+86+119+127+132+150 and name CB
+show spheres, labelled
+color orange, labelled
+set sphere_scale, 0.6
+# The selection has done its work; its markers would sit on top of the spheres
+# it made, and this demo is about what the network looks like.
+deselect
+
+# 2. WHERE it is measured *from*, before any simulation: four of the
+# ninety-nine edges as straight lines between attachment atoms. A dye is not
+# on its attachment atom -- that is what step 3 is about -- so these are the
+# network's topology, not its distances.
+distance edge_5_132, resi 5 and name CB, resi 132 and name CB
+distance edge_44_132, resi 44 and name CB, resi 132 and name CB
+distance edge_19_119, resi 19 and name CB, resi 119 and name CB
+distance edge_60_86, resi 60 and name CB, resi 86 and name CB
+
+# 3. WHAT the distances are measured between: the dye clouds themselves.
+# `fps_load` computes the accessible volume of every position from the
+# definition the document carries -- linker length and width, dye radius, the
+# residues stripped from the site -- draws each cloud, marks its density-
+# weighted mean (the point a FRET distance is measured from) with the
+# position's name, and draws a line between the means for every distance the
+# document declares. Seventeen volumes at the document's own 2 A sampling.
+fps_load t4l_network.fps.json
+
+# 4. The network AS a network. Chains round the rim, positions at their residue
+# numbers, and every one of the ninety-nine distances as a chord coloured by
+# the FRET efficiency at its measured value -- so the pairs that actually
+# constrain the structure (near the 52 A Forster radius) read hot, and the ones
+# that only say "far apart" read cold. Reading a file, not computing one:
+# reading the document, not computing it, so it is instant.
+fps_circle t4l_network.fps.json, chi2_C1_20p
+
+# The second argument picks one of the document's seven distance sets -- the
+# subsets each conformer model was scored against -- and the chooser at the top
+# of the window is the same switch. It governs both pictures: twenty chords in
+# the circle, and the same twenty lines between the dye clouds. All ninety-nine
+# at once is a hairball drawn either way.
+#
+# Hover a position in the circle and it lights up in both: the dot and every
+# chord that touches it here, its dye cloud and those distance lines on the
+# structure.
+# The load groups the seventeen clouds as `av_clouds` and the seventeen mean
+# positions as `av_means`, and starts with the clouds switched off -- they are
+# wanted or not wanted as a set, and drawn over the structure they hide it.
+# `enable av_clouds` shows them, as wireframe; the eye beside the group row
+# does the same, and the Positions tab does it one position at a time.
+
+# The frame is the structure with its clouds around it, not the clouds' own
+# bounding box: `zoom all` on seventeen accessible volumes puts the camera
+# inside the fog they make together.
+orient polymer
+zoom polymer, 6

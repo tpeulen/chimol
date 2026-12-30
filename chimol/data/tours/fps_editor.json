@@ -1,0 +1,75 @@
+{
+  "_comment": "Guided tour of the labelling plan editor (Tools > Labelling > Positions...). Every step points at the real control inside the window ({window, control}) and waits for the command that control runs; nothing is pressed on the user's behalf unless they press Run. The structure is the shipped demo's. Read by chimol.tour.",
+  "title": "Edit a labelling plan",
+  "steps": [
+    {
+      "title": "What this editor is for",
+      "text": "An fps.json says where dyes sit on a structure (positions) and which FRET distances were measured between them (distances). The labelling plan editor builds one, shows each position's accessible volume in the scene, and writes the file.\n\nTen steps. You press the buttons; the tour only points at them.",
+      "target": {}
+    },
+    {
+      "title": "Load the example plan",
+      "text": "Load example opens a small labelling plan that ships with chimol: three positions on T4 lysozyme (PDB 3GUN) and the measured distances between them, from the published T4L network. The editor computes each position's accessible volume and shows it in the scene.\n\nTo start from your own structure instead, load it (File > Open, or type <code>load</code> and a file) and continue with the next step.",
+      "target": {"command": true},
+      "expect": "fps_load",
+      "hint": "Type <code>fps_load labelling_example.fps.json</code>.",
+      "run": "fps_load labelling_example.fps.json"
+    },
+    {
+      "title": "Open the editor",
+      "text": "The editor is Tools > Labelling > Positions... It opens on the Positions tab of the labelling window.",
+      "target": {"menu": "Tools"},
+      "expect": "fps_circle",
+      "hint": "Choose Tools > Labelling > Positions..., or type <code>fps_circle , , Positions</code>.",
+      "run": "fps_circle , , Positions"
+    },
+    {
+      "title": "Add a position",
+      "text": "Add Row starts a position on the structure that is loaded. It is named from its chain and residue (for example A1), and its accessible volume is computed and shown in the scene.",
+      "target": {"window": "fps_circle", "control": "add_row"},
+      "setup": "fps_circle , , Positions",
+      "expect": "fps_position",
+      "hint": "Press <b>Add Row</b>, or type <code>fps_position</code>."
+    },
+    {
+      "title": "Walk the dye along the chain",
+      "text": "Residue > and < Residue move the selected position one residue on; its accessible volume is recomputed and the scene shows where the dye can now be. The Chain, Residue and Atom lists under the table do the same for any residue.",
+      "target": {"window": "fps_circle", "control": "res_next"},
+      "expect": "fps_step",
+      "hint": "Press <b>Residue ▶</b>, or type <code>fps_step , 1</code>."
+    },
+    {
+      "title": "Compute the accessible volumes",
+      "text": "The accessible volume is where the dye can be, given its linker. It is recomputed whenever a field it depends on changes; Compute AVs recomputes every position.",
+      "target": {"window": "fps_circle", "control": "compute"},
+      "expect": "fps_compute",
+      "hint": "Press <b>Compute AVs</b>, or type <code>fps_compute</code>."
+    },
+    {
+      "title": "Distances between positions",
+      "text": "Open the Distances tab: a distance joins two positions and carries the measured value, its errors and the Förster radius.",
+      "target": {"window": "fps_circle", "control": "tab_Distances"},
+      "expect": "fps_circle , , Distances",
+      "hint": "Open the <b>Distances</b> tab, or type <code>fps_circle , , Distances</code>."
+    },
+    {
+      "title": "Add a distance",
+      "text": "Add Row adds an empty distance; choose its two positions and the numbers under the table. A distance whose two positions have clouds is drawn as a line between their mean positions.",
+      "target": {"window": "fps_circle", "control": "add_dist"},
+      "expect": "fps_distance",
+      "hint": "Press <b>Add Row</b>, or type <code>fps_distance</code>."
+    },
+    {
+      "title": "The file itself",
+      "text": "The JSON tab shows exactly what will be written. It can be edited by hand; Apply reads the text back into the tables.",
+      "target": {"window": "fps_circle", "control": "tab_JSON"},
+      "expect": "fps_circle , , JSON",
+      "hint": "Open the <b>JSON</b> tab, or type <code>fps_circle , , JSON</code>."
+    },
+    {
+      "title": "Save it",
+      "text": "Save writes the fps.json (Save as... to a new file). The ? button explains every tab and button.",
+      "target": {"window": "fps_circle", "control": "save_as"}
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+# title: HIV viral particle
+# note: 1.5M atoms in complete virion envelope (YASARA PetWorld).
+# HIV model from the PetWorld database (Ozvoldik et al. 2021).
+delete all
+load hiv_1.cif.gz
+bg_color white
+show spheres
+zoom all

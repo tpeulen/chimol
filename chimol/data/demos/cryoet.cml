@@ -1,0 +1,21 @@
+# title: Cryo-electron tomogram
+# note: A real tomogram — scrub the slices, then render the volume.
+#
+# EMD-82614: an in-vitro assembly of vaccinia virus D13 protein, imaged by
+# cryo-electron tomography and deposited as a 1024×1024×512 reconstruction.
+# What ships here is that tomogram binned 4× and tiled into a `.tomo.pto`
+# container: 64³ bricks, mip levels, streamed like the atom containers.
+#
+# The three orthoplanes show the middle of the volume — the ice is
+# transparent, the D13 lattice rises through the transfer function.
+#
+# Scrub through the volume:
+#   set slice_z, 0.3        (and 0.5, 0.7 …)
+# Or see the whole volume at once:
+#   set volume_mode, raymarch
+# Back to slices:
+#   set volume_mode, slices
+# Make it brighter/dimmer:
+#   set volume_opacity, 0.5
+delete all
+volume cryoet.tomo.pto, mip

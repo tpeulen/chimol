@@ -1,0 +1,16 @@
+# title: Mushroom postsynapse
+# note: 11.0M atoms streamed from a 216 MB .chm.pto -- opens in milliseconds.
+# Model of a 'mushroom' type postsynapse (Helm et al. 2021, Ozvoldik et al. 2021).
+#
+# Streams a container rather than loading the mmCIF. The source is part _1, the
+# *assembled* coarse-grained model (10,967,758 atoms); parsing its 398 MB of
+# text takes about a minute and building the scene for eleven million spheres
+# takes longer, and both happened on every single open. The container is built
+# once from exactly those atoms and then opened by seeking: Morton chunks,
+# LOD levels, and only the cut that is on screen ever leaves the disk.
+#
+# Part _2 is a different thing -- 3.68M unique atoms plus 516,962 instance
+# placements, 2.389 billion atoms assembled, a 43 GB container. Not this demo.
+delete all
+bg_color black
+stream postsynmushroom.chm.pto

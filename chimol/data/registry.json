@@ -1,0 +1,10 @@
+{
+ "demos/cryoet.tomo.pto": {
+  "sha256": "fa82c2e39d41af711050d17ca5fb1acce474cfc9bc34acaeb9186ca29998e1af",
+  "bytes": 19181728
+ },
+ "demos/hgbp1_transition.dcd": {
+  "sha256": "27a483eb082bda500c89cfca349d67ab2878aad1e204116c9093b14a593368fe",
+  "bytes": 3645228
+ }
+}

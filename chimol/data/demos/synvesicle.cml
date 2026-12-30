@@ -1,0 +1,8 @@
+# title: Synaptic vesicle
+# note: 850k atoms with neurotransmitter transporters (YASARA PetWorld).
+# Model of a synaptic neurotransmitter vesicle from the PetWorld database.
+delete all
+load synvesicle_1.cif.gz
+bg_color white
+show spheres
+zoom all

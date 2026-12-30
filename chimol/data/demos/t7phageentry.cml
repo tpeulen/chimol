@@ -1,0 +1,8 @@
+# title: T7 bacteriophage entry
+# note: 4.2M atoms across infection entry states (YASARA PetWorld).
+# Model of T7 bacteriophage entry states from the PetWorld database.
+delete all
+load t7phageentry_1.cif.gz
+bg_color white
+show spheres
+zoom all

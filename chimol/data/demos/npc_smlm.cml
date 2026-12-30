@@ -1,0 +1,12 @@
+# title: NPC (3D SMLM particle average)
+# note: Rotationally registered measured Nup96 density; histogram and contour controls.
+#
+# The same BFF-computed measured particle density as npc_integrative, shown
+# without the contextual scaffold. Source/selection/pose assumptions and
+# particle half maps are recorded in npc_average.json and docs/smlm.md.
+# Model-assisted rotations register observations; no model points are inserted
+# into the density. All contour/color/alpha controls use the normal Density
+# window. Re-enable human_NPC in the object list to inspect the scaffold.
+delete all
+smlm_npc nup96
+disable human_NPC

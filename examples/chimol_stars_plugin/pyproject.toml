@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chimol-stars"
+version = "0.1.0"
+description = "An example out-of-tree chimol plugin: a representation, a command, a menu row, a panel, a format, a setting, a key."
+requires-python = ">=3.10"
+dependencies = ["numpy"]
+
+# The one line that makes chimol find it: the group is `chimol.plugins`, the
+# value is `module:attribute` of a Plugin object (or a zero-argument factory).
+[project.entry-points."chimol.plugins"]
+stars = "chimol_stars:plugin"

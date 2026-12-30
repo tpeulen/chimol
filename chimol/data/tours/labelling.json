@@ -1,0 +1,72 @@
+{
+  "_comment": "Guided tour: dye labelling with accessible volumes, on T4 lysozyme. The wizard is the point -- naming an attachment atom in a selection means already knowing which atom it is, and the tour teaches pointing at one instead. Every step waits for the user to run the command or click the control; nothing is pressed on their behalf. The structure is the shipped demo's, so the tour needs no files the user does not have. Read by chimol.tour.",
+  "title": "Label a protein with dyes",
+  "steps": [
+    {
+      "title": "A dye is a cloud, not a point",
+      "text": "A fluorescent dye hangs on a flexible linker, so it does not sit on the atom it is attached to -- it can be anywhere in a cloud around it that the structure does not block. That cloud is the <b>accessible volume</b> (AV), and every FRET distance is a distance between two of these clouds.\n\nSeven steps. You attach the dyes; the tour points at where they go.",
+      "target": {}
+    },
+    {
+      "title": "Load a structure",
+      "text": "T4 lysozyme, the standard labelling testbed. The accessible volume is computed from the structure's own file, so a structure has to be loaded first -- an object with no file behind it cannot be labelled, and the wizard says so rather than failing later.",
+      "target": {
+        "command": true
+      },
+      "setup": "delete all",
+      "expect": "load",
+      "hint": "Type <code>load 148l.pdb</code> -- the demo data directory resolves the name -- or open any structure you have.",
+      "run": "load 148l.pdb"
+    },
+    {
+      "title": "Start the labelling wizard",
+      "text": "A dye can be attached with <code>add_dye</code> and a selection -- <code>add_dye resi 119 and name CB, Cy5</code> -- but that means already knowing which atom to name. The wizard is as simple as introducing a mutation: click a <i>residue</i>, it becomes a cysteine (or keep it), choose a dye from a menu, Attach.",
+      "target": {
+        "command": true
+      },
+      "expect": "wizard labelling",
+      "hint": "Type <code>wizard labelling</code>.",
+      "run": "wizard labelling"
+    },
+    {
+      "title": "Pick the residue",
+      "text": "The wizard has taken the click away from the selection, so the next click in the scene names the residue to label -- try residue 119, the usual labelling position. The panel shows it, offers <b>Mutate to</b> (a cysteine by default; <i>keep</i> leaves the residue as it is) and <b>Attach at</b> (auto: SG, else CB, else CA).",
+      "target": {
+        "wizard": true
+      },
+      "expect": "wizard pick",
+      "hint": "Click an atom in the scene -- or type <code>wizard pick, 920</code> for residue 119's CB here.",
+      "run": "wizard pick, 920"
+    },
+    {
+      "title": "Choose the dye",
+      "text": "The <b>Dye</b> row opens the preset table -- Alexa488 through Cy5, each carrying its linker length, width and fluorophore radius. Anything the table does not have can be typed instead: <code>wizard dye, AV1 20 4.5 3.5</code> spells the model out number by number.",
+      "target": {
+        "wizard": true
+      },
+      "expect": "wizard dye",
+      "hint": "Open the <b>Dye</b> row and pick a dye, or type <code>wizard dye, Cy5</code>.",
+      "run": "wizard dye, Cy5"
+    },
+    {
+      "title": "Attach it",
+      "text": "<b>Attach</b> mutates the residue (the least-strained rotamer, as the mutagenesis wizard would), computes the accessible volume from the structure as it now is, and puts it in the scene as an object of its own, with a marker on the density-weighted mean position -- which is where a FRET distance attaches.\n\nAttach keeps the wizard up and the dye chosen: several sites usually share one dye, so the next pick is the next position.",
+      "target": {
+        "wizard": true
+      },
+      "expect": "wizard apply",
+      "hint": "Press <b>Attach</b>, or type <code>wizard apply</code>.",
+      "run": "wizard apply"
+    },
+    {
+      "title": "The cloud, and what comes after",
+      "text": "The AV is an object like any other -- shown and hidden from its object row, deleted with <code>delete</code>. A whole labelling plan can be computed at once with <code>fps_load</code>, which reads an fps.json document, and written back with <code>fps_save</code>.\n\n<code>wizard done</code> ends the picking; the clouds stay.",
+      "target": {
+        "object": "148l"
+      },
+      "expect": "wizard done",
+      "hint": "Type <code>wizard done</code> when you are finished labelling.",
+      "run": "wizard done"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+# title: SARS-CoV-2 virion
+# note: 2M atoms with spike glycoproteins (YASARA PetWorld).
+# Model of SARS-CoV-2 from the PetWorld database.
+delete all
+load sarscov2_1.cif.gz
+bg_color white
+show spheres
+zoom all

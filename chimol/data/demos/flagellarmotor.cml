@@ -1,0 +1,9 @@
+# title: Bacterial flagellar motor
+# note: 736k atoms across 17 instanced objects (YASARA PetWorld).
+# Bacterial rotary motor from the PetWorld database (Ozvoldik et al. 2021).
+delete all
+load flagellarmotor_1.cif.gz
+bg_color black
+show spheres
+turn x, 90
+zoom all

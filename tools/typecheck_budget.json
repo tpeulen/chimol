@@ -1,0 +1,21 @@
+{
+  "annotation-unchecked": 29,
+  "arg-type": 146,
+  "assignment": 175,
+  "attr-defined": 218,
+  "call-arg": 2,
+  "call-overload": 16,
+  "dict-item": 16,
+  "func-returns-value": 1,
+  "has-type": 23,
+  "index": 57,
+  "misc": 18,
+  "name-defined": 3,
+  "no-redef": 9,
+  "operator": 21,
+  "return": 2,
+  "return-value": 79,
+  "str": 1,
+  "union-attr": 114,
+  "var-annotated": 24
+}

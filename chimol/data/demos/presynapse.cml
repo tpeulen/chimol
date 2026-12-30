@@ -1,0 +1,10 @@
+# title: Presynaptic bouton
+# note: 15.4M atoms streamed from a .chm.pto -- opens in milliseconds.
+# Presynaptic bouton compartment model from the PetWorld database.
+#
+# Streams a container built from presynapse_1.cif.gz on first use. Loaded
+# whole, its atoms as spheres need a 26 GB memory footprint; see
+# postsynmushroom.cml for why the demos stream rather than load.
+delete all
+bg_color white
+stream presynapse.chm.pto

@@ -1,0 +1,37 @@
+__pycache__/
+*.pyc
+.DS_Store
+**/chimol.zip
+*.egg-info/
+build/
+
+# cloned external reference material for study; never commit
+junk/
+
+# The demo *sources*: PetWorld's whole-cell mmCIF models, twenty megabytes to
+# half a gigabyte each. They live in the demo cache, not the tree -- see
+# `chimol/plugins/demos/fetch.py` -- and the rule stays so a stray copy here
+# is never committed by accident.
+chimol/data/demos/*.cif.gz
+
+# tutorial-data extraction cache (tests/test_mat5.py)
+tests/_tutorial_extract/
+
+# Bulk demo data: fetched, not committed (tools/data_registry.py, and
+# chimol/data/registry.json for the sums). A repository is not a delivery
+# mechanism for twenty megabytes that never change; these arrive on first use
+# from CHIMOL_DATA_URL and are checked against their recorded sha256.
+/chimol/data/demos/cryoet.tomo.pto
+/chimol/data/demos/hgbp1_transition.dcd
+# Reproducible native SMLM products: primary sources -> demo cache on first use.
+/chimol/data/demos/npc_localizations.smlm.npz
+/chimol/data/demos/npc_human_scaffold.ihm.npz
+/chimol/data/demos/npc_average.mrc
+/chimol/data/demos/npc_average_half1.mrc
+/chimol/data/demos/npc_average_half2.mrc
+/chimol/data/demos/npc_*_average*.mrc
+.omx/
+
+# Jupyter autosaves and local settings.
+.ipynb_checkpoints/
+.claude/

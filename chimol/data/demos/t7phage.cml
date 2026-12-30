@@ -1,0 +1,8 @@
+# title: T7 bacteriophage
+# note: 3.5M atoms with capsid and tail machine (YASARA PetWorld).
+# Model of the T7 bacteriophage from the PetWorld database.
+delete all
+load t7phage_1.cif.gz
+bg_color white
+show spheres
+zoom all

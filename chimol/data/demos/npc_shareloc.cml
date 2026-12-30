@@ -1,0 +1,11 @@
+# title: NPC (ShareLoc Xenopus WGA)
+# note: 603,151 experimental localizations from ShareLoc/Zenodo 7182237.
+#
+# A whole-field dSTORM acquisition of Xenopus laevis nuclear pore complexes,
+# stained with WGA-ATTO520. The source is ShareLoc record 7182237 and remains a
+# cited, downloadable `.smlm` file rather than a copied repository asset.
+# ChiMOL fetches it from Zenodo once, converts it to a streaming container, and
+# reuses the cached result. This is experimental NPC data only; no unrelated
+# yeast structure is overlaid or implied to be fitted.
+delete all
+fetch shareloc-7182237, Xenopus_NPC

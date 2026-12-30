@@ -1,0 +1,75 @@
+{
+  "_comment": "Labelling plan, Positions tab: the toolbar, the positions table and the form of the selected position. The dye-dimension, Simulation and Advanced panels are generated from chimol.plugins.labelling.editor.POSITION_FIELDS and appended under 'Selected position'. Every button runs a command (fps_*), so a guided tour waiting for that command is satisfied however it was reached.",
+  "sections": [
+    {
+      "type": "button_row",
+      "description": "Rows, structures and accessible volumes.",
+      "buttons": [
+        {"action": "add_row", "label": "Add Row", "description": "Add a position row on the current structure; it is named from its chain and residue (A132)."},
+        {"action": "delete_rows", "label": "Delete Row(s)", "description": "Remove the selected rows (Ctrl- or Shift-click selects several; asks first). The distances that use a position, and its dye cloud, go with it."},
+        {"action": "delete_avs", "label": "Delete AV(s)", "description": "Take the computed accessible volumes of the selected rows out of the scene; the positions stay."},
+        {"action": "attach_sele", "label": "Attach to selection", "description": "Attach the selected position to the atom selected in the viewer (click one first); with no position selected, start a new one there."},
+        {"action": "browse_pdb", "label": "Browse PDB…", "description": "Choose the structure file of the selected row."},
+        {"action": "res_prev", "label": "◀ Residue", "description": "Move the selected position to the previous residue of its chain; its accessible volume is recomputed."},
+        {"action": "res_next", "label": "Residue ▶", "description": "Move the selected position to the next residue of its chain; its accessible volume is recomputed."},
+        {"action": "compute", "label": "Compute AVs", "description": "Recompute the accessible volume of every position."},
+        {"action": "save_mrc", "label": "Save AV MRC…", "description": "Save the computed accessible volumes of the selected rows (none selected: every one) as MRC density maps."}
+      ]
+    },
+    {
+      "type": "panel", "n_col": 2, "wrap_indent": false,
+      "description": "Download a structure from the RCSB for the selected row (a new row when none is selected).",
+      "sections": [
+        {"type": "value", "attr": "fetch_id", "kind": "str", "label": "PDB ID", "placeholder": "1R0A", "description": "A four-character PDB identifier, such as 148L."},
+        {"type": "button_row", "weight": 0, "buttons": [
+          {"action": "fetch_pdb", "label": "Fetch PDB…", "description": "Download the structure by its 4-character ID through chimol's fetch and use it for the selected row."}
+        ]}
+      ]
+    },
+    {"type": "info", "source": "av_message", "description": "What the last accessible-volume computation did."},
+    {
+      "type": "custom", "key": "data_table",
+      "description": "The labelling positions, one row each. Click a row to edit it below; Ctrl/Shift-click selects several; double-click Name, Chain, Res or Atom to type; the Show box shows or hides the position's dye cloud.",
+      "options": {
+        "source": "pos_rows", "editable": true, "fit_rows": true, "height": 190, "row_key": "row", "status": true,
+        "selected_call": "select_row", "selection_attr": "picked_rows", "edited_call": "edit_row", "delete_call": "delete_row",
+        "columns": [
+          {"key": "show", "title": "Show", "width": 44, "editable": true, "description": "Whether the position's dye cloud is shown."},
+          {"key": "name", "title": "Name", "width": 80, "editable": true, "description": "The label of the position; renaming it renames it in the distances."},
+          {"key": "pdb", "title": "Structure", "width": 90, "description": "The structure file (or PDB ID) the position labels."},
+          {"key": "chain", "title": "Chain", "width": 48, "editable": true, "description": "Chain of the attachment atom."},
+          {"key": "res", "title": "Res", "width": 48, "editable": true, "description": "Residue number of the attachment atom."},
+          {"key": "atom", "title": "Atom", "width": 48, "editable": true, "description": "The atom the linker is attached to (CB, CA ...)."},
+          {"key": "preset", "title": "Dye Preset", "width": 80, "description": "The dye definition the dimensions were taken from."},
+          {"key": "dye_model", "title": "Dye Model", "width": 70, "description": "AV1, AV0, AV3 or ROTAMER."},
+          {"key": "color", "title": "Cloud colour", "width": 64, "description": "Colour of the dye cloud."},
+          {"key": "volume", "title": "AV (A^3)", "width": 64, "description": "Volume of the computed accessible volume; ... while it is computed."}
+        ]
+      }
+    },
+    {
+      "type": "panel", "title": "Selected position", "collapsible": true,
+      "description": "Structure, attachment, dye and simulation settings of the selected row.",
+      "hidden_when": {"attr": "has_position", "equals": "false"},
+      "sections": [
+        {"type": "value", "attr": "p_pdb", "kind": "str", "label": "Structure file", "elide": "start", "description": "The structure file of the row, or a four-character PDB ID that is fetched. Press Enter to use it."},
+        {
+          "type": "panel", "n_col": 3, "description": "Where the linker is attached; the lists come from the structure.",
+          "sections": [
+            {"type": "choice", "attr": "p_chain", "label": "Chain", "options_source": "chain_options", "description": "Chain of the attachment atom, from the structure."},
+            {"type": "choice", "attr": "p_res", "label": "Residue", "options_source": "residue_options", "filter": true, "description": "Residue of the attachment atom, from the structure."},
+            {"type": "choice", "attr": "p_atom", "label": "Atom", "options_source": "atom_options", "description": "Attachment atom (CB when the residue has one)."}
+          ]
+        },
+        {
+          "type": "panel", "n_col": 3, "description": "The dye of the position.",
+          "sections": [
+            {"type": "choice", "attr": "p_preset", "label": "Dye preset", "options_source": "preset_options", "filter": true, "description": "A dye from the library: sets linker length and width, radii and the model. Custom keeps the values below."},
+            {"type": "choice", "attr": "p_model", "label": "Dye model", "options_source": "model_options", "description": "AV1: one dye radius; AV0: a point dye; AV3: three radii; ROTAMER: a rotamer library."},
+            {"type": "value", "attr": "p_color", "kind": "color", "label": "Cloud colour", "description": "Colour of the dye cloud (its transparency stays)."}
+          ]
+        }
+      ]
+    }
+  ]
+}

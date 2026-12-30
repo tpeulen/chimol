@@ -1,0 +1,1 @@
+"""The object model and its services: objects, selection, colours, camera, trajectory, volumes, measurements, undo, session -- and the Viewer facade. Pure Python and numpy; no GPU, no UI, no toolkit."""

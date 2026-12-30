@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chimol"
+version = "0.2.0"
+description = "A highly opinionated 3D molecular viewer (WebGPU/Pyodide-capable, toolkit-free core)"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Thomas-Otavio Peulen" }]
+requires-python = ">=3.10"
+
+# The graphics packages are an extra: ChiSurf and the browser page bring their own.
+dependencies = [
+    "numpy",
+    # The GUI toolkit, which used to live in this package and is now its own
+    # project. Pure Python with no dependencies of its own, which is what lets
+    # the browser build have an interface at all. emtk (formerly cmtk) is on
+    # PyPI as emtk (https://github.com/tpeulen/emtk) -- "cmtk" on PyPI is an
+    # unrelated project.
+    "emtk>=0.1.63",
+    # Per-chunk compression for `.chm.pto` containers: 194 MB of chunk rows
+    # become 79 with no measurable frame cost, because residency decodes a
+    # chunk once when it becomes resident. Optional at runtime -- `chm.py`
+    # falls back to uncompressed if it is missing -- but a container built
+    # without it is 2.5x the size for nothing.
+    "zstandard",
+    # The other two chunk codecs. They are *file format* choices, not local
+    # conveniences: `codec_for` picks by how fast the device holding the file
+    # reads, so a container written here with lz4 must open on a machine that
+    # never ran the build. Leaving them optional meant it did not -- every
+    # chunk raised inside the draw and the window came up magenta.
+    "lz4",
+    "Brotli",
+]
+
+[project.optional-dependencies]
+desktop = ["wgpu", "rendercanvas", "glfw", "Pillow"]
+test = ["chimol[desktop]", "pytest", "scipy", "ihm", "h5py", "mrcfile", "tifffile"]
+
+[project.urls]
+Source = "https://github.com/tpeulen/chimol"
+
+[project.scripts]
+chimol = "chimol.__main__:main"
+chimol-fps = "chimol.plugins.labelling.fps_cli:main"
+
+[tool.setuptools.packages.find]
+include = ["chimol*"]
+
+[tool.setuptools.package-data]
+# Shaders, the atlas, config and menu JSON, and the demo material the Demo
+# menu needs to run anywhere (a wheel used to ship a Demo menu with no data),
+# and the translation catalogues (locales/*.ts, read by emtk.i18n).
+chimol = [
+    "**/*.json", "**/*.wgsl", "**/*.png", "**/*.md", "**/*.txt", "**/*.pml", "**/*.cml",
+    "**/*.pdb", "**/*.cif", "**/*.dcd", "**/*.npz", "**/*.html", "**/*.js", "**/*.ts",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+norecursedirs = [".*", "build", "dist", "junk", "tools"]

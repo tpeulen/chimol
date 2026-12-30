@@ -1,0 +1,89 @@
+"""Export both original raw color channels from one verified MAT loc table.
+
+Particle IDs and coordinates share the source namespace/frame by construction.
+No grouped CSV, closest-centre mapping, target fit, or spatial/model crop.
+"""
+import argparse
+import csv
+import hashlib
+import json
+from collections import Counter
+from pathlib import Path
+
+import numpy as np
+
+
+def file_sha256(stream):
+    value = hashlib.sha256()
+    for block in iter(lambda: stream.read(1024 * 1024), b''):
+        value.update(block)
+    return value.hexdigest()
+
+ROOT = Path(__file__).resolve().parent
+CACHE = ROOT / 'Nup62-cell1-ranges'
+FLOAT_FIELDS = ['xnm','ynm','znm','frame','locprecnm','phot','LLrel',
+                'xnmerr','ynmerr','znmerr']
+ID_FIELDS = ['channel','class','siteID_LocMoFitGUI_2']
+fields = {key: np.load(CACHE/(key+'.npy'),mmap_mode='r') for key in FLOAT_FIELDS+ID_FIELDS+['locprecznm']}
+assert all(value.shape == (13222259,) for value in fields.values())
+assert np.array_equal(fields['class'],fields['siteID_LocMoFitGUI_2'])
+channel=fields['channel'];ids=fields['class']
+assigned=(channel==1)|(channel==2)
+positive_id=np.isfinite(ids)&(ids>0)&(ids==np.floor(ids))
+finite_xyz=np.logical_and.reduce([np.isfinite(fields[key]) for key in ['xnm','ynm','znm']])
+PRECISION_FIELDS=['locprecnm','locprecznm','xnmerr','ynmerr','znmerr']
+finite_precision=np.logical_and.reduce([np.isfinite(fields[key]) for key in PRECISION_FIELDS])
+positive_precision=np.logical_and.reduce([fields[key]>0 for key in PRECISION_FIELDS])
+valid=assigned&positive_id&finite_xyz&finite_precision&positive_precision
+indices=np.flatnonzero(valid)
+header=FLOAT_FIELDS+['channel','class','siteID_LocMoFitGUI_2','sitenumbers','raw_row_index']
+path=ROOT/'Nup96-Nup62-cell1_raw-channels1-2.csv'
+parser=argparse.ArgumentParser()
+parser.add_argument('--replace',action='store_true')
+args=parser.parse_args()
+assert not path.exists() or args.replace,('preserve existing artifact',str(path))
+temporary=path.with_suffix('.csv.partial')
+assert not temporary.exists(),('preserve partial artifact',str(temporary))
+counts={1:Counter(),2:Counter()}
+with temporary.open('w',newline='') as stream:
+    writer=csv.writer(stream);writer.writerow(header)
+    for index in indices:
+        group=int(ids[index]);color=int(channel[index]);counts[color][group]+=1
+        writer.writerow([format(float(fields[key][index]),'.17g' if key=='frame' else '.9g')
+                         for key in FLOAT_FIELDS]+[color,group,group,group,int(index)])
+temporary.replace(path)
+with path.open('rb') as stream:sha=file_sha256(stream)
+sets={key:set(value) for key,value in counts.items()};shared=sets[1]&sets[2]
+report={'filename':path.name,'relative_path':'.omx/reference/locmofit/multicolor/'+path.name,
+        'bytes':path.stat().st_size,'sha256':sha,'header':header,'data_rows':len(indices),
+        'channel_values_and_counts':{str(key):sum(value.values()) for key,value in counts.items()},
+        'site_counts_by_channel':{str(key):dict(sorted(value.items())) for key,value in counts.items()},
+        'site_count_by_channel':{str(key):len(value) for key,value in counts.items()},
+        'shared_site_ids':sorted(shared),'shared_site_count':len(shared),
+        'target_site_ids_without_reference':sorted(sets[1]-sets[2]),
+        'reference_site_ids_without_target':sorted(sets[2]-sets[1]),
+        'source_rows':len(channel),'source_channel_counts':{str(float(k)):int(v) for k,v in zip(*np.unique(channel,return_counts=True))},
+        'class_equals_siteID_on_all_source_rows':True,
+        'selection':'actual channel in {1,2}; positive integer class matching siteID; finite xyz and finite positive original precision fields',
+        'excluded_counts_disjoint':{
+            'unassigned_channel0':int(np.count_nonzero(~assigned)),
+            'assigned_invalid_or_zero_site_id':int(np.count_nonzero(assigned&~positive_id)),
+            'assigned_positive_id_nonfinite_xyz':int(np.count_nonzero(assigned&positive_id&~finite_xyz)),
+            'assigned_positive_id_nonfinite_precision':int(np.count_nonzero(assigned&positive_id&finite_xyz&~finite_precision)),
+            'assigned_positive_id_nonpositive_precision':int(np.count_nonzero(assigned&positive_id&finite_xyz&finite_precision&~positive_precision))},
+        'original_precision_fields':PRECISION_FIELDS,'uncertainty_units':'nm',
+        'export_precision_columns':['xnmerr','ynmerr','znmerr'],
+        'precision_alias_collision_avoided':'locprecznm is not exported alongside znmerr; locprecnm is retained as scalar fallback, with per-axis errors taking precedence.',
+        'sitenumbers_alias':'Exact original class==siteID_LocMoFitGUI_2; shared SiteExplorer ID. Not raw row index.',
+        'raw_row_index':'Zero-based source-array lineage only; never particle ID.',
+        'shared_coordinate_frame':'Original /saveloc/loc xnm,ynm,znm from this same MAT for both colors; no transform, scale or coordinate correction applied by export.',
+        'source_id_proof':'SMAP run_LocMoFitGUI.registerLocs writes class and siteID_<plugin>=obj.site.ID. Both channels use those identical raw source fields.',
+        'reference_selection':{'selection_column':'channel','reference_layer':2,'component':'Nup96'},
+        'target_selection':{'selection_column':'channel','target_layer':1,'component':'Nup62'},
+        'fit_and_transfer':'Fit raw channel2 Nup96 only, then transfer its same pose/symmetry branch to raw channel1 targets by original site ID.',
+        'all_valid_assigned_rows_preserved':True,'reference_nearest_centres_used_for_selection':False,
+        'grouped_csv_used_for_pairing':False,'target_fit_or_geometry_crop':False,'coordinates_modified':False,
+        'paper_exact_reproduction':False,'limitation':'Both colors are original raw blinks, not temporal-grouped paper CSV localizations. Source class/ROI membership is preserved. Other four partner sources remain grouped CSV exports.'}
+report_path=ROOT/'Nup96-Nup62-cell1-raw-export-quality.json'
+report_path.write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')
+print(json.dumps({k:v for k,v in report.items() if k not in ['site_counts_by_channel','shared_site_ids']},indent=2),flush=True)

@@ -1,0 +1,10 @@
+# title: Stubby postsynapse (Largest)
+# note: 13.2M atoms streamed from a .chm.pto -- opens in milliseconds.
+# Model of a 'stubby' type postsynapse (Helm et al. 2021, Ozvoldik et al. 2021).
+#
+# Streams a container built from part _1, the *assembled* coarse-grained model
+# (13,216,042 atoms). See postsynmushroom.cml for why the demos stream rather
+# than load, and why part _2 is not what a viewer should open directly.
+delete all
+bg_color black
+stream postsynstubby.chm.pto

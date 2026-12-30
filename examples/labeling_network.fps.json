@@ -1,0 +1,233 @@
+{
+    "Distances": {
+        "119CB_144CB": {
+            "Forster_radius": 52.0,
+            "distance": 25.7,
+            "distance_type": "RDAMean",
+            "error_neg": 5.0,
+            "error_pos": 5.0,
+            "position1_name": "119CB",
+            "position2_name": "144CB",
+            "visible": true
+        },
+        "3CB_119CB": {
+            "Forster_radius": 52.0,
+            "distance": 23.2,
+            "distance_type": "RDAMean",
+            "error_neg": 5.0,
+            "error_pos": 5.0,
+            "position1_name": "3CB",
+            "position2_name": "119CB",
+            "visible": true
+        },
+        "3CB_144CB": {
+            "Forster_radius": 52.0,
+            "distance": 18.5,
+            "distance_type": "RDAMean",
+            "error_neg": 5.0,
+            "error_pos": 5.0,
+            "position1_name": "3CB",
+            "position2_name": "144CB",
+            "visible": true
+        },
+        "3CB_44CB": {
+            "Forster_radius": 52.0,
+            "distance": 29.6,
+            "distance_type": "RDAMean",
+            "error_neg": 5.0,
+            "error_pos": 5.0,
+            "position1_name": "3CB",
+            "position2_name": "44CB",
+            "visible": true
+        },
+        "3CB_90CB": {
+            "Forster_radius": 52.0,
+            "distance": 17.1,
+            "distance_type": "RDAMean",
+            "error_neg": 5.0,
+            "error_pos": 5.0,
+            "position1_name": "3CB",
+            "position2_name": "90CB",
+            "visible": true
+        },
+        "44CB_119CB": {
+            "Forster_radius": 52.0,
+            "distance": 41.0,
+            "distance_type": "RDAMean",
+            "error_neg": 5.0,
+            "error_pos": 5.0,
+            "position1_name": "44CB",
+            "position2_name": "119CB",
+            "visible": true
+        },
+        "44CB_144CB": {
+            "Forster_radius": 52.0,
+            "distance": 31.2,
+            "distance_type": "RDAMean",
+            "error_neg": 5.0,
+            "error_pos": 5.0,
+            "position1_name": "44CB",
+            "position2_name": "144CB",
+            "visible": true
+        },
+        "44CB_90CB": {
+            "Forster_radius": 52.0,
+            "distance": 41.3,
+            "distance_type": "RDAMean",
+            "error_neg": 5.0,
+            "error_pos": 5.0,
+            "position1_name": "44CB",
+            "position2_name": "90CB",
+            "visible": true
+        },
+        "90CB_119CB": {
+            "Forster_radius": 52.0,
+            "distance": 11.8,
+            "distance_type": "RDAMean",
+            "error_neg": 5.0,
+            "error_pos": 5.0,
+            "position1_name": "90CB",
+            "position2_name": "119CB",
+            "visible": true
+        },
+        "90CB_144CB": {
+            "Forster_radius": 52.0,
+            "distance": 27.5,
+            "distance_type": "RDAMean",
+            "error_neg": 5.0,
+            "error_pos": 5.0,
+            "position1_name": "90CB",
+            "position2_name": "144CB",
+            "visible": true
+        }
+    },
+    "FormatVersion": "1.0",
+    "Positions": {
+        "119CB": {
+            "allowed_sphere_radius": 1.5,
+            "atom_name": "CB",
+            "av_color": [
+                0.25,
+                0.65,
+                0.9,
+                0.35
+            ],
+            "chain_identifier": "E",
+            "dye_preset": "Cy5",
+            "linker_length": 22.0,
+            "linker_width": 4.5,
+            "pdb_path": "../chimol/demos/data/148l.pdb",
+            "radius1": 3.5,
+            "radius2": 0.0,
+            "radius3": 0.0,
+            "residue_seq_number": 119,
+            "simulation_grid_resolution": 1.5,
+            "simulation_type": "AV1",
+            "visible": true
+        },
+        "144CB": {
+            "allowed_sphere_radius": 1.5,
+            "atom_name": "CB",
+            "av_color": [
+                0.9,
+                0.4,
+                0.2,
+                0.35
+            ],
+            "chain_identifier": "E",
+            "dye_preset": "ATTO647N",
+            "linker_length": 22.0,
+            "linker_width": 4.5,
+            "pdb_path": "../chimol/demos/data/148l.pdb",
+            "radius1": 3.5,
+            "radius2": 0.0,
+            "radius3": 0.0,
+            "residue_seq_number": 144,
+            "simulation_grid_resolution": 1.5,
+            "simulation_type": "AV1",
+            "visible": true
+        },
+        "3CB": {
+            "allowed_sphere_radius": 1.5,
+            "atom_name": "CB",
+            "av_color": [
+                0.3,
+                0.75,
+                0.4,
+                0.35
+            ],
+            "chain_identifier": "E",
+            "dye_preset": "Alexa488",
+            "linker_length": 20.0,
+            "linker_width": 4.5,
+            "pdb_path": "../chimol/demos/data/148l.pdb",
+            "radius1": 3.5,
+            "radius2": 0.0,
+            "radius3": 0.0,
+            "residue_seq_number": 3,
+            "simulation_grid_resolution": 1.5,
+            "simulation_type": "AV1",
+            "visible": true
+        },
+        "44CB": {
+            "allowed_sphere_radius": 1.5,
+            "atom_name": "CB",
+            "av_color": [
+                0.75,
+                0.3,
+                0.65,
+                0.35
+            ],
+            "chain_identifier": "E",
+            "dye_preset": "Cy3",
+            "linker_length": 22.0,
+            "linker_width": 4.5,
+            "pdb_path": "../chimol/demos/data/148l.pdb",
+            "radius1": 3.5,
+            "radius2": 0.0,
+            "radius3": 0.0,
+            "residue_seq_number": 44,
+            "simulation_grid_resolution": 1.5,
+            "simulation_type": "AV1",
+            "visible": true
+        },
+        "90CB": {
+            "allowed_sphere_radius": 1.5,
+            "atom_name": "CB",
+            "av_color": [
+                0.9,
+                0.75,
+                0.2,
+                0.35
+            ],
+            "chain_identifier": "E",
+            "dye_preset": "ATTO550",
+            "linker_length": 22.0,
+            "linker_width": 4.5,
+            "pdb_path": "../chimol/demos/data/148l.pdb",
+            "radius1": 3.5,
+            "radius2": 0.0,
+            "radius3": 0.0,
+            "residue_seq_number": 90,
+            "simulation_grid_resolution": 1.5,
+            "simulation_type": "AV1",
+            "visible": true
+        }
+    },
+    "\u03c7\u00b2": {
+        "all_fret": {
+            "distances": [
+                "3CB_44CB",
+                "3CB_90CB",
+                "3CB_119CB",
+                "3CB_144CB",
+                "44CB_90CB",
+                "44CB_119CB",
+                "44CB_144CB",
+                "90CB_119CB",
+                "90CB_144CB",
+                "119CB_144CB"
+            ]
+        }
+    }
+}

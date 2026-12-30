@@ -1,0 +1,941 @@
+{
+  "_comment": "The menu bar and the toolbar, as config. A menu is a way to FIND a command, never the only way to reach one -- every entry's command is registered (test_menu_bar walks them), and the bar keeps PyMOL's names and order (test_menu_bar pins that). Entry shape: label / command / note / prompt [title, question] / file_prompt [mode, title, filter] / color / children. A 'separator' row is a gap. Three sections are GENERATED rather than listed, because they are already data elsewhere and a copy here would be the copy that goes stale: 'generate': 'demos' (the shipped .cml catalog), 'presets' (ui/data/presets.json), 'tours' (demos/tours/*.json). 'include': '<name>' splices another named menu as children -- Build and Wizard live under Tools but stay complete and single-sourced. Read by chimol.menus; the PyMOL order is File Edit Build Movie Display Setting Scene Mouse Wizard Plugin Help, minus omitted (Movie Scene Plugin Mouse), with Build and Wizard folded into Tools.",
+  "menu_bar": [
+    "File",
+    "Edit",
+    "Display",
+    "Setting",
+    "Demo",
+    "Tools",
+    "Help"
+  ],
+  "extra_menus": [
+    "Demo",
+    "Tools"
+  ],
+  "omitted_menus": {
+    "Movie": "no movie programming; frames are driven by the timeline panel",
+    "Scene": "no stored scenes",
+    "Plugin": "chimol is itself a ChiSurf plugin",
+    "Mouse": "the mouse-mode matrix is chosen in the viewport block, and the drag style is PyMOL's with nothing to switch to"
+  },
+  "folded_menus": {
+    "Build": "a submenu of Tools",
+    "Wizard": "a submenu of Tools"
+  },
+  "nested_menus": {
+    "Preset": "the first submenu of Display"
+  },
+  "toolbar": [
+    {
+      "label": "Open",
+      "command": "open",
+      "note": "Load a structure file."
+    },
+    {
+      "label": "Plane",
+      "command": "toggle_rep plane",
+      "note": "Show or hide the reference plane."
+    },
+    {
+      "label": "Surf",
+      "command": "toggle_rep surface",
+      "note": "Show or hide the molecular surface."
+    },
+    {
+      "label": "Cfg",
+      "command": "config",
+      "note": "Open the display configuration."
+    },
+    {
+      "label": "AA",
+      "command": "color by_residue",
+      "note": "Colour by amino-acid type."
+    },
+    {
+      "label": "SS",
+      "command": "color by_ss",
+      "note": "Colour by secondary structure."
+    },
+    {
+      "label": "Seq",
+      "command": "color by_sequence",
+      "note": "Colour N to C."
+    },
+    {
+      "label": "Info",
+      "command": "info_panel toggle",
+      "note": "Show or hide the system-info panel."
+    },
+    {
+      "label": "Density",
+      "command": "density_panel toggle",
+      "note": "Contour levels for a loaded map."
+    },
+    {
+      "label": "Tree",
+      "command": "hierarchy_panel toggle",
+      "note": "The structure's node tree."
+    }
+  ],
+  "menus": {
+    "File": [
+      {
+        "label": "Open...",
+        "command": "open",
+        "note": "Load a structure file."
+      },
+      {
+        "label": "Fetch PDB...",
+        "command": "fetch {text}",
+        "prompt": [
+          "Fetch",
+          "PDB id (e.g. 1dg3):"
+        ]
+      },
+      {
+        "separator": true
+      },
+      {
+        "label": "Save Molecule As...",
+        "command": "save {text}",
+        "note": "The structure as the viewer holds it -- coordinates as transformed, atoms as present.",
+        "file_prompt": [
+          "save",
+          "Save molecule",
+          "Structures (*.pdb *.cif *.mmcif *.pqr)"
+        ]
+      },
+      {
+        "label": "Save Image As...",
+        "command": "png {text}",
+        "file_prompt": [
+          "save",
+          "Save image",
+          "Images (*.png)"
+        ]
+      },
+      {
+        "label": "Export",
+        "children": [
+          {
+            "label": "glTF for PowerPoint...",
+            "command": "save {text}",
+            "note": "Binary glTF (.glb) of the drawn scene -- place it on a slide with Insert ▸ 3D Models.",
+            "file_prompt": [
+              "save",
+              "Export glTF (PowerPoint: Insert ▸ 3D Models)",
+              "glTF binary (*.glb)"
+            ]
+          },
+          {
+            "label": "STL...",
+            "command": "save {text}",
+            "note": "Triangles for printing and CAD; STL carries no colours.",
+            "file_prompt": [
+              "save",
+              "Export STL",
+              "STL (*.stl)"
+            ]
+          },
+          {
+            "label": "WRL (VRML)...",
+            "command": "save {text}",
+            "note": "VRML 2.0 with per-vertex colours.",
+            "file_prompt": [
+              "save",
+              "Export WRL",
+              "VRML (*.wrl)"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Save Movie As...",
+        "note": "Chimol cannot export movies."
+      },
+      {
+        "separator": true
+      },
+      {
+        "label": "Log File",
+        "note": "Chimol does not log commands to a file."
+      },
+      {
+        "label": "Working Directory",
+        "note": "Chimol has no working-directory concept; paths are absolute."
+      },
+      {
+        "separator": true
+      },
+      {
+        "label": "Reinitialize",
+        "command": "reinitialize"
+      },
+      {
+        "separator": true
+      },
+      {
+        "label": "Quit",
+        "command": "quit"
+      }
+    ],
+    "Edit": [
+      {
+        "label": "History…",
+        "command": "history_panel toggle",
+        "note": "What has changed in this scene, and what ctrl+z takes back next."
+      },
+      {
+        "separator": true
+      },
+      {
+        "label": "Undo",
+        "command": "undo",
+        "note": "Coordinate undo, PyMOL's scope: sixteen snapshots per object; colours, representations and deletions are outside it."
+      },
+      {
+        "label": "Redo",
+        "command": "redo"
+      }
+    ],
+    "Display": [
+      {
+        "label": "Preset",
+        "note": "Representation, colour and lighting, in one step.",
+        "children": [
+          {
+            "generate": "presets"
+          }
+        ]
+      },
+      {
+        "separator": true
+      },
+      {
+        "label": "Sequence",
+        "children": [
+          {
+            "label": "Show",
+            "command": "set seq_view, on"
+          },
+          {
+            "label": "Hide",
+            "command": "set seq_view, off"
+          }
+        ]
+      },
+      {
+        "label": "Hierarchy",
+        "command": "hierarchy_panel toggle",
+        "note": "The structure's node tree, in a window inside the viewport."
+      },
+      {
+        "label": "Density controls",
+        "command": "density_panel toggle",
+        "note": "The map's contour levels and display mode, in a window inside the viewport."
+      },
+      {
+        "label": "Object List",
+        "command": "object_panel toggle",
+        "note": "The loaded objects with their A/S/H/L/C menus -- the window snapped top-right until you move it."
+      },
+      {
+        "label": "Mouse Settings",
+        "command": "mouse_panel toggle",
+        "note": "The mouse-mode reference block, as its own window."
+      },
+      {
+        "label": "Settings",
+        "command": "settings_panel toggle",
+        "note": "Every display setting, edited in the view it changes."
+      },
+      {
+        "separator": true
+      },
+      {
+        "label": "Stereo",
+        "note": "Chimol has no stereo modes."
+      },
+      {
+        "separator": true
+      },
+      {
+        "label": "Zoom",
+        "children": [
+          {
+            "label": "4 Angstrom",
+            "command": "zoom all, 4"
+          },
+          {
+            "label": "6 Angstrom",
+            "command": "zoom all, 6"
+          },
+          {
+            "label": "8 Angstrom",
+            "command": "zoom all, 8"
+          },
+          {
+            "label": "12 Angstrom",
+            "command": "zoom all, 12"
+          },
+          {
+            "label": "20 Angstrom",
+            "command": "zoom all, 20"
+          },
+          {
+            "label": "All",
+            "command": "zoom"
+          },
+          {
+            "label": "Complete",
+            "command": "zoom all, 0, 1"
+          }
+        ]
+      },
+      {
+        "label": "Clip",
+        "children": [
+          {
+            "label": "Near in",
+            "command": "clip near, -5"
+          },
+          {
+            "label": "Near out",
+            "command": "clip near, 5"
+          },
+          {
+            "label": "Far in",
+            "command": "clip far, -5"
+          },
+          {
+            "label": "Far out",
+            "command": "clip far, 5"
+          }
+        ]
+      },
+      {
+        "label": "Section",
+        "note": "Cut the model open with planes fixed in the model, and look inside.",
+        "children": [
+          {
+            "label": "Section panel...",
+            "command": "section toggle",
+            "note": "List the cuts, slide them, add and remove -- like Fusion's section analysis."
+          },
+          {
+            "separator": true
+          },
+          {
+            "label": "Cut facing camera",
+            "command": "slice view",
+            "note": "The cut you want when the point is to see inside: square to the screen."
+          },
+          {
+            "label": "Cut along X",
+            "command": "slice x"
+          },
+          {
+            "label": "Cut along Y",
+            "command": "slice y"
+          },
+          {
+            "label": "Cut along Z",
+            "command": "slice z"
+          },
+          {
+            "separator": true
+          },
+          {
+            "label": "Add cut along X",
+            "command": "slice add, x",
+            "note": "Planes intersect, so a second one opens the model from another side."
+          },
+          {
+            "label": "Add cut along Y",
+            "command": "slice add, y"
+          },
+          {
+            "label": "Add cut along Z",
+            "command": "slice add, z"
+          },
+          {
+            "separator": true
+          },
+          {
+            "label": "List cuts",
+            "command": "slice list"
+          },
+          {
+            "label": "No section",
+            "command": "slice off"
+          }
+        ]
+      },
+      {
+        "label": "Projection",
+        "note": "Perspective converges with depth; orthoscopic keeps parallel lines parallel.",
+        "children": [
+          {
+            "label": "Perspective",
+            "command": "set orthoscopic, off"
+          },
+          {
+            "label": "Orthoscopic",
+            "command": "set orthoscopic, on"
+          }
+        ]
+      },
+      {
+        "separator": true
+      },
+      {
+        "label": "Background",
+        "children": [
+          {
+            "label": "White",
+            "command": "bg_color white"
+          },
+          {
+            "label": "Light Grey",
+            "command": "bg_color grey80"
+          },
+          {
+            "label": "Grey",
+            "command": "bg_color grey50"
+          },
+          {
+            "label": "Black",
+            "command": "bg_color black"
+          },
+          {
+            "separator": true
+          },
+          {
+            "label": "Opaque",
+            "note": "Chimol always renders an opaque background."
+          }
+        ]
+      },
+      {
+        "label": "Theme",
+        "note": "The colours and corners of the windows, menus and buttons. The scene stays as it is.",
+        "children": [
+          {
+            "label": "Dark",
+            "command": "set internal_gui_theme, dark"
+          },
+          {
+            "label": "Light",
+            "command": "set internal_gui_theme, light"
+          },
+          {
+            "separator": true
+          },
+          {
+            "label": "Classic Dark",
+            "command": "set internal_gui_theme, classic_dark"
+          },
+          {
+            "label": "Classic Light",
+            "command": "set internal_gui_theme, classic_light"
+          },
+          {
+            "separator": true
+          },
+          {
+            "label": "Automatic",
+            "command": "set internal_gui_theme, auto",
+            "note": "The theme ChiMOL starts with, or the one of the program it runs in."
+          }
+        ]
+      },
+      {
+        "separator": true
+      },
+      {
+        "label": "Perspective",
+        "children": [
+          {
+            "label": "Orthoscopic View",
+            "command": "set orthoscopic, on"
+          },
+          {
+            "label": "Perspective View",
+            "command": "set orthoscopic, off"
+          },
+          {
+            "separator": true
+          },
+          {
+            "label": "Field of view 20",
+            "command": "set field_of_view, 20"
+          },
+          {
+            "label": "Field of view 45",
+            "command": "set field_of_view, 45"
+          }
+        ]
+      },
+      {
+        "label": "Quality",
+        "children": [
+          {
+            "label": "Maximum Quality",
+            "command": "set cartoon_sampling, 14; set cartoon_oval_quality, 30; set cartoon_loop_quality, 20"
+          },
+          {
+            "label": "Default Quality",
+            "command": "unset cartoon_sampling; unset cartoon_oval_quality; unset cartoon_loop_quality"
+          },
+          {
+            "label": "Maximum Performance",
+            "command": "set cartoon_sampling, 4; set cartoon_oval_quality, 8; set cartoon_loop_quality, 6"
+          }
+        ]
+      },
+      {
+        "separator": true
+      },
+      {
+        "label": "Grid",
+        "children": [
+          {
+            "label": "Show",
+            "command": "show grid"
+          },
+          {
+            "label": "Hide",
+            "command": "hide grid"
+          }
+        ]
+      }
+    ],
+    "Setting": [
+      {
+        "label": "Edit All...",
+        "command": "config",
+        "note": "Open the display configuration."
+      },
+      {
+        "separator": true
+      },
+      {
+        "label": "Label",
+        "note": "Chimol has no label representation yet."
+      },
+      {
+        "label": "Lines & Sticks",
+        "children": [
+          {
+            "label": "Stick radius 0.1",
+            "command": "set stick_radius, 0.1"
+          },
+          {
+            "label": "Stick radius 0.15",
+            "command": "set stick_radius, 0.15"
+          },
+          {
+            "label": "Stick radius 0.25",
+            "command": "set stick_radius, 0.25"
+          }
+        ]
+      },
+      {
+        "label": "Cartoon",
+        "children": [
+          {
+            "label": "Flat Sheets",
+            "command": "set cartoon_flat_sheets, on"
+          },
+          {
+            "label": "Curvy Sheets",
+            "command": "set cartoon_flat_sheets, off"
+          },
+          {
+            "separator": true
+          },
+          {
+            "label": "Round Helices",
+            "command": "set cartoon_round_helices, on"
+          },
+          {
+            "label": "Trace Helices",
+            "command": "set cartoon_round_helices, off"
+          },
+          {
+            "separator": true
+          },
+          {
+            "label": "Ribbon",
+            "command": "cartoon automatic"
+          },
+          {
+            "label": "Tube",
+            "command": "cartoon tube"
+          }
+        ]
+      },
+      {
+        "label": "Ambient Occlusion",
+        "children": [
+          {
+            "label": "On",
+            "command": "set occlusion.enabled, on"
+          },
+          {
+            "label": "Off",
+            "command": "set occlusion.enabled, off"
+          },
+          {
+            "separator": true
+          },
+          {
+            "label": "Subtle",
+            "command": "set occlusion.darkness, 0.4"
+          },
+          {
+            "label": "Default",
+            "command": "set occlusion.darkness, 0.7"
+          },
+          {
+            "label": "Strong",
+            "command": "set occlusion.darkness, 0.9"
+          },
+          {
+            "separator": true
+          },
+          {
+            "label": "Occlude with residues",
+            "command": "set occlusion.occluders, residues"
+          },
+          {
+            "label": "Occlude with atoms",
+            "command": "set occlusion.occluders, atoms"
+          },
+          {
+            "separator": true
+          },
+          {
+            "label": "Shade during playback",
+            "command": "set occlusion.during_playback, on"
+          },
+          {
+            "label": "Skip during playback",
+            "command": "set occlusion.during_playback, off"
+          }
+        ]
+      },
+      {
+        "label": "Surface",
+        "children": [
+          {
+            "label": "Solvent radius 1.4",
+            "command": "set solvent_radius, 1.4"
+          },
+          {
+            "label": "Fine (slow)",
+            "command": "set surface_quality, 0.5"
+          },
+          {
+            "label": "Coarse (fast)",
+            "command": "set surface_quality, 1.2"
+          }
+        ]
+      },
+      {
+        "label": "Transparency",
+        "note": "Chimol has no per-representation transparency yet."
+      },
+      {
+        "label": "Rendering",
+        "children": [
+          {
+            "label": "Shadows On",
+            "command": "set ray_shadow, on"
+          },
+          {
+            "label": "Shadows Off",
+            "command": "set ray_shadow, off"
+          },
+          {
+            "separator": true
+          },
+          {
+            "label": "Antialias 1",
+            "command": "set antialias, 1"
+          },
+          {
+            "label": "Antialias 2",
+            "command": "set antialias, 2"
+          },
+          {
+            "label": "Antialias 4",
+            "command": "set antialias, 4"
+          }
+        ]
+      },
+      {
+        "separator": true
+      },
+      {
+        "label": "PDB File Loading",
+        "note": "Chimol always loads the whole deposited model."
+      }
+    ],
+    "Demo": [
+      {
+        "generate": "demos"
+      }
+    ],
+    "Tools": [
+      {
+        "label": "Build",
+        "children": [
+          {
+            "include": "Build"
+          }
+        ]
+      },
+      {
+        "label": "Wizard",
+        "children": [
+          {
+            "include": "Wizard"
+          }
+        ]
+      },
+      {
+        "label": "Map",
+        "children": [
+          {
+            "label": "Density Controls",
+            "command": "density_panel toggle",
+            "note": "Contour levels, style, quality and colours, in a window inside the viewport."
+          },
+          {
+            "label": "Map Info",
+            "command": "map_info",
+            "note": "Size, voxel step, origin and value range at the prompt."
+          },
+          {
+            "separator": true
+          },
+          {
+            "label": "Hide Dust",
+            "command": "hide_dust",
+            "note": "Hide the small disconnected crumbs of the contour; the default keeps pieces larger than five voxels. Tune with `hide_dust map, size`."
+          },
+          {
+            "label": "Show Dust",
+            "command": "show_dust",
+            "note": "Show the hidden pieces again."
+          },
+          {
+            "label": "Gaussian Filter",
+            "command": "volume_gaussian",
+            "note": "A Gaussian-smoothed copy of the map, added as a new map. Width defaults to one voxel; `volume_gaussian map, sdev` chooses another."
+          },
+          {
+            "separator": true
+          },
+          {
+            "label": "Style",
+            "children": [
+              {
+                "label": "Surface",
+                "command": "isosurface"
+              },
+              {
+                "label": "Mesh",
+                "command": "isomesh"
+              },
+              {
+                "label": "Solid",
+                "command": "volume"
+              }
+            ]
+          },
+          {
+            "label": "Surface Quality",
+            "children": [
+              {
+                "label": "Coarse",
+                "command": "volume_quality coarse"
+              },
+              {
+                "label": "Normal",
+                "command": "volume_quality normal"
+              },
+              {
+                "label": "Smooth",
+                "command": "volume_quality smooth"
+              },
+              {
+                "label": "Fine",
+                "command": "volume_quality fine"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Measure",
+        "children": [
+          {
+            "label": "Measurement Wizard",
+            "command": "wizard measurement",
+            "note": "Click atoms in the viewport; every two become a distance."
+          },
+          {
+            "label": "Dye Labelling Wizard",
+            "command": "wizard labelling",
+            "note": "Pick an atom, choose a dye, Attach -- the accessible volume appears as a density object."
+          },
+          {
+            "label": "Distance...",
+            "command": "distance {text}",
+            "prompt": [
+              "Distance",
+              "name, selection 1, selection 2:"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Panels",
+        "children": [
+          {
+            "label": "Hierarchy",
+            "command": "hierarchy_panel toggle"
+          },
+          {
+            "label": "Density",
+            "command": "density_panel toggle"
+          },
+          {
+            "label": "Object List",
+            "command": "object_panel toggle"
+          },
+          {
+            "label": "Mouse Settings",
+            "command": "mouse_panel toggle"
+          },
+          {
+            "label": "Settings",
+            "command": "settings_panel toggle"
+          },
+          {
+            "label": "System Info",
+            "command": "info_panel toggle"
+          },
+          {
+            "label": "History",
+            "command": "history_panel toggle"
+          }
+        ]
+      }
+    ],
+    "Build": [
+      {
+        "label": "Bond Picked Pair",
+        "command": "bond",
+        "note": "Create a bond between exactly two selected atoms (`bond atom1, atom2` at the prompt for anything else)."
+      },
+      {
+        "label": "Unbond Picked Pair",
+        "command": "unbond",
+        "note": "Remove the bond between two selected atoms."
+      },
+      {
+        "separator": true
+      },
+      {
+        "label": "Add Hydrogens",
+        "command": "h_add",
+        "note": "Add hydrogens to the selection, or to everything without one."
+      },
+      {
+        "label": "Add Pseudoatom",
+        "command": "pseudoatom",
+        "note": "A placeholder atom at the origin (`pseudoatom name, pos=[x,y,z]` places it)."
+      },
+      {
+        "separator": true
+      },
+      {
+        "label": "Remove Selection",
+        "command": "remove sele",
+        "note": "Delete the selected atoms from the structure.",
+        "color": "#c03333"
+      },
+      {
+        "separator": true
+      },
+      {
+        "label": "Mutagenesis Wizard",
+        "command": "wizard mutagenesis",
+        "note": "Pick a residue, choose what it becomes, step the rotamers; nothing is committed until Apply."
+      }
+    ],
+    "Wizard": [
+      {
+        "label": "Mutagenesis",
+        "command": "wizard mutagenesis",
+        "note": "Pick a residue, choose what it becomes, step the rotamers and watch the clashes; nothing is committed until Apply."
+      },
+      {
+        "label": "Measurement",
+        "command": "wizard measurement",
+        "note": "Click atoms in the viewport; every two become a distance. The panel switches to angles and dihedrals."
+      },
+      {
+        "label": "Dye Labelling",
+        "command": "wizard labelling",
+        "note": "Pick an attachment atom, choose a dye from the preset table, Attach: the dye's accessible volume appears as a density object, with its mean position marked -- and the wizard stays up for the next site."
+      },
+      {
+        "separator": true
+      },
+      {
+        "label": "Done",
+        "command": "wizard done",
+        "note": "Leave the wizard, discarding a preview."
+      }
+    ],
+    "Help": [
+      {
+        "label": "Commands",
+        "command": "help"
+      },
+      {
+        "label": "Settings",
+        "command": "help_setting"
+      },
+      {
+        "label": "Keyboard bindings",
+        "command": "keys",
+        "note": "The single-key viewport shortcuts, and what each one does. Rebind them under Settings."
+      },
+      {
+        "separator": true
+      },
+      {
+        "generate": "tours"
+      },
+      {
+        "separator": true
+      },
+      {
+        "label": "Reset GUI",
+        "command": "window_reset",
+        "note": "The way out of a layout that has gone wrong -- a window dragged off-screen, or saved at a size a bug produced."
+      },
+      {
+        "label": "dbg",
+        "command": "dbg toggle",
+        "note": "Frame cost, every panel, the demos, the widgets and the WGSL."
+      }
+    ]
+  }
+}

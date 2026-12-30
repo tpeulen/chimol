@@ -1,0 +1,202 @@
+"""Fetch selected HDF5 fields with explicit bounded curl ranges and standard IO.
+
+Scientific reads occur only after every allocated chunk of that field is
+covered by downloaded bytes. Sparse holes are never localization data.
+No remote file callbacks, MATLAB/MEX, fitting or coordinate modification.
+"""
+import argparse
+import hashlib
+import json
+import re
+import struct
+import subprocess
+from pathlib import Path
+
+import h5py
+import numpy as np
+
+
+def file_sha256(stream):
+    value = hashlib.sha256()
+    for block in iter(lambda: stream.read(1024 * 1024), b''):
+        value.update(block)
+    return value.hexdigest()
+
+ROOT = Path(__file__).resolve().parent
+URL = ('https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/563/S-BIAD563/Files/'
+       'nuclear_pore_complex/201021_U2OS-Nup96-SNAP-AF647-anti-Nup62-CF660C_cell1_sml.mat')
+BASE = 512
+TOTAL = 2675822103
+QUOTA = 600_000_000
+CACHE = ROOT / 'Nup62-cell1-ranges'
+SNAPSHOT = ROOT / 'Nup62-cell1-extraction-sparse.mat'
+ETAG = re.search(r'ETag:\s*(\S+)',
+                 (ROOT / 'Nup62-cell1-mat-prefix.http-headers.txt').read_text(), re.I)[1]
+ADDRESSES = {'channel': 92670218, 'class': 2022372384,
+             'siteID_LocMoFitGUI_2': 2004013112, 'xnm': 1721381,
+             'ynm': 47848431, 'znm': 1265612158, 'locprecnm': 97784293,
+             'locprecznm': 1830189706, 'frame': 4184, 'phot': 420197855,
+             'LLrel': 1877444102, 'xnmerr': 1782618247,
+             'ynmerr': 1547309275, 'znmerr': 1314661862}
+
+def sha(path):
+    with path.open('rb') as stream:
+        return file_sha256(stream)
+
+def fetch(start, length):
+    assert 0 <= start < start + length <= TOTAL and length <= 16 * 1024 * 1024
+    end = start + length - 1
+    path = CACHE / f'{start}-{end}.bin'
+    header = path.with_suffix('.headers.txt')
+    CACHE.mkdir(exist_ok=True)
+    if not path.exists():
+        used = sum(p.stat().st_size for p in CACHE.glob('*.bin'))
+        assert used + length <= QUOTA, ('network quota', used, length)
+        subprocess.run(['curl', '--silent', '--show-error', '--fail', '--location',
+                        '--connect-timeout', '20', '--max-time', '120',
+                        '--max-filesize', str(length), '--range', f'{start}-{end}',
+                        '--header', f'If-Match: {ETAG}', '--dump-header', str(header),
+                        '--output', str(path), URL], check=True)
+    text = header.read_text()
+    match = re.search(r'Content-Range: bytes (\d+)-(\d+)/(\d+)', text, re.I)
+    assert match and tuple(map(int, match.groups())) == (start, end, TOTAL)
+    assert re.search(r'ETag:\s*(\S+)', text, re.I)[1] == ETAG
+    assert path.stat().st_size == length
+    return path.read_bytes()
+
+def messages(data, start=16, length=None):
+    if length is None:
+        length = struct.unpack_from('<I', data, 8)[0]
+    end = start + length
+    while start + 8 <= end:
+        kind, size = struct.unpack_from('<HH', data, start)
+        yield kind, data[start + 8:start + 8 + size]
+        start += 8 + size
+
+def schema(field):
+    data = fetch(ADDRESSES[field] + BASE, 4096)
+    queue = list(messages(data))
+    layout = None
+    while queue:
+        kind, payload = queue.pop(0)
+        if kind == 16:
+            address, length = struct.unpack('<QQ', payload)
+            queue.extend(messages(fetch(address + BASE, length), 0, length))
+        if kind == 8:
+            layout = payload
+    assert layout and layout[0:2] == b'\x03\x02'
+    rank = layout[2]
+    root = struct.unpack_from('<Q', layout, 3)[0]
+    dimensions = struct.unpack_from('<' + 'I' * rank, layout, 11)
+    return root, rank, dimensions
+
+def chunks(root, rank):
+    key_size = 8 + rank * 8
+    # HDF5 v1 raw-data B-tree defaults: 64 entries, key plus pointer each.
+    node_size = 24 + 64 * (key_size + 8) + key_size
+    found = []
+    visited = set()
+    pending = [root]
+    while pending:
+        address = pending.pop()
+        assert address not in visited
+        visited.add(address)
+        data = fetch(address + BASE, node_size)
+        assert data[:4] == b'TREE' and data[4] == 1
+        level = data[5]
+        count = struct.unpack_from('<H', data, 6)[0]
+        assert count <= 64
+        for index in range(count):
+            offset = 24 + index * (key_size + 8)
+            length, filter_mask = struct.unpack_from('<II', data, offset)
+            coordinates = struct.unpack_from('<' + 'Q' * rank, data, offset + 8)
+            pointer = struct.unpack_from('<Q', data, offset + key_size)[0]
+            if level:
+                pending.append(pointer)
+            else:
+                found.append({'address': pointer + BASE, 'bytes': length,
+                              'filter_mask': filter_mask,
+                              'chunk_offset': list(coordinates)})
+    return sorted(found, key=lambda x: x['chunk_offset']), sorted(visited)
+
+def spans(records):
+    output = []
+    for record in sorted(records, key=lambda x: x['address']):
+        start, end = record['address'], record['address'] + record['bytes']
+        assert record['bytes'] > 0
+        if (output and start - output[-1][1] <= 8192
+                and end - output[-1][0] <= 16 * 1024 * 1024):
+            output[-1][1] = max(output[-1][1], end)
+        else:
+            output.append([start, end])
+    return output
+
+def make_snapshot():
+    with SNAPSHOT.open('wb') as output:
+        output.truncate(TOTAL)
+        output.write((ROOT / 'Nup62-cell1-mat-prefix.bin').read_bytes())
+        for path in sorted(ROOT.glob('Nup62-cell1-mat-*-range.bin')):
+            match = re.search(r'Content-Range: bytes (\d+)-(\d+)/(\d+)',
+                              path.with_suffix('.http-headers.txt').read_text(), re.I)
+            start, end, total = map(int, match.groups())
+            assert total == TOTAL and path.stat().st_size == end - start + 1
+            output.seek(start)
+            output.write(path.read_bytes())
+        for path in sorted(CACHE.glob('*.bin')):
+            start = int(path.stem.split('-')[0])
+            output.seek(start)
+            output.write(path.read_bytes())
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('fields', nargs='+', choices=list(ADDRESSES))
+    parser.add_argument('--metadata-only', action='store_true')
+    args = parser.parse_args()
+    field_audits = []
+    for field in args.fields:
+        root, rank, dimensions = schema(field)
+        allocated, nodes = chunks(root, rank)
+        ranges = spans(allocated)
+        if not args.metadata_only:
+            for index, (start, end) in enumerate(ranges):
+                fetch(start, end - start)
+                print(f'{field}: range {index + 1}/{len(ranges)} ({end-start} bytes)', flush=True)
+        field_audits.append({'field': field, 'root': root, 'rank': rank,
+                             'chunk_dimensions_including_element_size': dimensions,
+                             'chunks': allocated, 'btree_nodes': nodes,
+                             'payload_ranges': ranges,
+                             'compressed_chunk_bytes': sum(x['bytes'] for x in allocated),
+                             'range_download_bytes': sum(end-start for start,end in ranges),
+                             'data_downloaded': not args.metadata_only})
+    make_snapshot()
+    with h5py.File(SNAPSHOT, 'r') as source:
+        for audit in field_audits:
+            dataset = source['saveloc/loc'][audit['field']]
+            audit.update(shape=list(dataset.shape), dtype=str(dataset.dtype),
+                         h5py_chunks=list(dataset.chunks), unit='nm' if 'nm' in audit['field'] else None)
+            if not args.metadata_only:
+                assert dataset.id.get_num_chunks() == len(audit['chunks'])
+                for index, expected in enumerate(audit['chunks']):
+                    actual = dataset.id.get_chunk_info(index)
+                    assert actual.byte_offset == expected['address']
+                    assert actual.size == expected['bytes']
+                    assert list(actual.chunk_offset) == expected['chunk_offset'][:-1]
+                data = dataset[()].ravel()
+                assert data.size == 13222259
+                np.save(CACHE / (audit['field'] + '.npy'), data, allow_pickle=False)
+                audit['array_sha256'] = sha(CACHE / (audit['field'] + '.npy'))
+                audit['finite_rows'] = int(np.isfinite(data).sum())
+                if audit['field'] in ['channel', 'class', 'siteID_LocMoFitGUI_2']:
+                    keys, counts = np.unique(data, return_counts=True)
+                    audit['values_and_counts'] = {str(float(k)): int(v) for k,v in zip(keys, counts)}
+                print(f"VERIFIED {audit['field']}: {audit['shape']}, {audit['dtype']}, {audit.get('finite_rows')} finite", flush=True)
+    report = {'source_url': URL, 'source_bytes': TOTAL, 'source_etag': ETAG,
+              'fields': field_audits, 'cache_download_bytes': sum(p.stat().st_size for p in CACHE.glob('*.bin')),
+              'network_limit_bytes': QUOTA, 'whole_mat_downloaded': False}
+    destination = CACHE / ('metadata-' if args.metadata_only else 'fields-')
+    destination = destination.with_name(destination.name + '-'.join(args.fields) + '.json')
+    destination.write_text(json.dumps(report, indent=2, allow_nan=False) + '\n')
+    print('REPORT ' + str(destination), flush=True)
+
+if __name__ == '__main__':
+    main()

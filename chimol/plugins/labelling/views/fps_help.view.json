@@ -1,0 +1,104 @@
+{
+  "_comment": "Labelling plan, help page (the ? button). One panel per topic, its text one info section, so each translates on its own.",
+  "sections": [
+    {
+      "type": "panel",
+      "title": "The labelling plan",
+      "description": "What an fps.json holds and what this window does with it.",
+      "sections": [
+        {
+          "type": "info",
+          "text": "An fps.json says where dyes sit on a structure (positions) and which FRET distances were measured between them (distances). This window edits it: what the tables show is what Save writes, and the JSON tab shows the text. Guide walks through it."
+        }
+      ]
+    },
+    {
+      "type": "panel",
+      "title": "Header",
+      "description": "The Load, Save, Save as and Clear buttons.",
+      "sections": [
+        {
+          "type": "info",
+          "text": "Load… opens an fps.json (dropping one on the viewer does the same). Save writes it back, Save as… to a new file. Clear removes every position, distance and dye cloud, after asking."
+        }
+      ]
+    },
+    {
+      "type": "panel",
+      "title": "Network",
+      "description": "The plan drawn as a circle of positions and distances.",
+      "sections": [
+        {
+          "type": "info",
+          "text": "The plan as a circle: chains round the rim, positions as dots, distances as chords coloured by their FRET efficiency. Click a dot to see what it is measured against, here and on the structure."
+        }
+      ]
+    },
+    {
+      "type": "panel",
+      "title": "Positions",
+      "description": "The table of labelling positions and how to add one.",
+      "sections": [
+        {
+          "type": "info",
+          "text": "One row per labelling position. Add Row starts one on the current structure; it is named from its chain and residue (A132). Fetch PDB… downloads a structure by its 4-character ID, Browse PDB… takes a file. ◀ Residue and Residue ▶ walk the dye along the chain. The accessible volume is recomputed whenever what it is computed from changes; Compute AVs recomputes all of them, Save AV MRC… writes them as density maps. Deleting a position also deletes the distances that use it; renaming it renames them."
+        }
+      ]
+    },
+    {
+      "type": "panel",
+      "title": "Placing a dye by pointing",
+      "description": "Placing a position by clicking an atom in the viewer.",
+      "sections": [
+        {
+          "type": "info",
+          "text": "Click an atom in the viewer, then Attach to selection: the selected position moves there, or a new one starts there when none is selected."
+        }
+      ]
+    },
+    {
+      "type": "panel",
+      "title": "Distances",
+      "description": "The table of measured FRET distances between positions.",
+      "sections": [
+        {
+          "type": "info",
+          "text": "A distance joins two positions. Its type is dRDA (mean R_DA), dRDAE (FRET-averaged), dRMP (between the mean positions) or pRDA (a distribution loaded from a two-column file). Scoring groups are the chi-squared sets; the filter shows one."
+        }
+      ]
+    },
+    {
+      "type": "panel",
+      "title": "FlexFit",
+      "description": "Fitting a flexible structure to the distances.",
+      "sections": [
+        {
+          "type": "info",
+          "text": "Sets of flexible residues and bonds for FlexFit simulations."
+        }
+      ]
+    },
+    {
+      "type": "panel",
+      "title": "What to check",
+      "description": "Two mistakes the numbers will not show you.",
+      "sections": [
+        {
+          "type": "info",
+          "text": "An accessible volume that is empty or tiny means the attachment atom is buried: choose another site rather than shrinking the linker. A distance's type must match what the experiment measured: the FRET-averaged distance (dRDAE) is not the distance between the mean dye positions (dRMP)."
+        }
+      ]
+    },
+    {
+      "type": "panel",
+      "title": "Commands",
+      "description": "The console commands that do the same as the window.",
+      "sections": [
+        {
+          "type": "info",
+          "text": "Every button is a command, so a plan can be built from a script: fps_position, fps_set, fps_rename, fps_delete, fps_step, fps_structure, fps_compute, fps_mrc, fps_distance, fps_distribution, fps_score_set, fps_flexfit, fps_clear, fps_load, fps_save. help fps_position says how each is written. Without a window, chimol-fps validate, summarize, normalize and fetch-pdb do the same to a file."
+        }
+      ]
+    }
+  ]
+}

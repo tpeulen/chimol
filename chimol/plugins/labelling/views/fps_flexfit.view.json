@@ -1,0 +1,53 @@
+{
+  "_comment": "Labelling plan, FlexFit tab: the sets, and the flexible residues and bonds of the selected one. Every button runs the fps_flexfit command.",
+  "sections": [
+    {
+      "type": "panel", "n_col": 4, "wrap_indent": false,
+      "description": "The FlexFit sets of the document.",
+      "sections": [
+        {"type": "choice", "attr": "flex_set", "label": "Set", "options_source": "set_options", "description": "The FlexFit set whose residues and bonds are shown."},
+        {"type": "value", "attr": "new_flex", "kind": "str", "label": "New set", "placeholder": "flex1", "description": "Name of a FlexFit set to add."},
+        {"type": "button_row", "weight": 0, "buttons": [
+          {"action": "add_flex_set", "label": "+", "description": "Add a FlexFit set with the name typed beside it."},
+          {"action": "remove_flex_set", "label": "−", "description": "Remove the shown FlexFit set."}
+        ]}
+      ]
+    },
+    {
+      "type": "panel", "title": "Flexible residues",
+      "description": "Residues that may move in the FlexFit simulation.",
+      "sections": [
+        {"type": "button_row", "buttons": [
+          {"action": "add_residue", "label": "Add residue", "description": "Add a flexible residue to the set."},
+          {"action": "remove_residue", "label": "Remove selected residue", "description": "Remove the selected residue row."}
+        ]},
+        {"type": "custom", "key": "data_table",
+         "description": "The flexible residues of the set. Double-click a cell to type; Delete removes the selected row.",
+         "options": {"source": "res_rows", "editable": true, "height": 120, "row_key": "row", "selected_call": "select_residue",
+                     "edited_call": "edit_residue", "delete_call": "delete_residue",
+                     "columns": [{"key": "chain", "title": "Chain", "width": 80, "editable": true, "description": "Chain of the residue."},
+                                 {"key": "residue", "title": "Residue", "editable": true, "description": "Residue number."}]}}
+      ]
+    },
+    {
+      "type": "panel", "title": "Bonds",
+      "description": "Bonds between two atoms that stay fixed or flexible in FlexFit.",
+      "sections": [
+        {"type": "button_row", "buttons": [
+          {"action": "add_bond", "label": "Add bond", "description": "Add a bond (two atoms) to the set."},
+          {"action": "remove_bond", "label": "Remove selected bond", "description": "Remove the selected bond row."}
+        ]},
+        {"type": "custom", "key": "data_table",
+         "description": "The bonds of the set: two atoms each, by chain, residue and atom name. Double-click a cell to type.",
+         "options": {"source": "bond_rows", "editable": true, "expand": true, "min_height": 80, "row_key": "row", "selected_call": "select_bond",
+                     "edited_call": "edit_bond", "delete_call": "delete_bond",
+                     "columns": [{"key": "chain1", "title": "Chain 1", "editable": true, "description": "Chain of the first atom."},
+                                 {"key": "residue1", "title": "Residue 1", "editable": true, "description": "Residue number of the first atom."},
+                                 {"key": "atom1", "title": "Atom 1", "editable": true, "description": "Name of the first atom."},
+                                 {"key": "chain2", "title": "Chain 2", "editable": true, "description": "Chain of the second atom."},
+                                 {"key": "residue2", "title": "Residue 2", "editable": true, "description": "Residue number of the second atom."},
+                                 {"key": "atom2", "title": "Atom 2", "editable": true, "description": "Name of the second atom."}]}}
+      ]
+    }
+  ]
+}

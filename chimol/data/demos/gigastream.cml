@@ -1,0 +1,26 @@
+# title: Gigastructure streaming
+# note: 11.0M atoms streamed from disk, one chunk at a time (.chm.pto container).
+# The mushroom postsynapse, rebuilt as a container: Morton chunks, 16-byte GPU
+# rows, LOD levels, one PTO file, 124 MB. The atoms stay on disk -- each frame
+# cuts the level tree to what is on screen and streams only that, so the cost
+# is what you are looking at rather than what the file holds.
+#
+# The row is **12 bytes**, not 16: `local_id` was the row's own index and
+# `occlusion` a constant, both measured dead in every container. Chunk rows are
+# also compressed per chunk, with the codec picked from how fast the device
+# holding the file reads -- an internal disk takes lz4 for the decode speed, a
+# card or a wire takes brotli for the ratio, which is why 124 MB here is a
+# *faster* file than the 94 MB the same container weighs under zstd.
+#
+# Built from the *assembled* coarse-grained part (postsynmushroom_1). It used
+# to be built from the all-atom part with eight lattice copies bolted on, which
+# was 27.6M atoms of a structure repeated -- and the structure was one copy of
+# each object, because the file's 516,962 instance placements were being
+# dropped on load. The container now holds the real spine at its real size.
+#
+# The container is built on first use (a minute or two, once) and cached; every
+# open after that is milliseconds, whatever it weighs. `tools/chm_benchmark.py`
+# runs the same path at 256 copies: 883M atoms, 16 GB, still opening in 27 ms.
+delete all
+bg_color black
+stream postsynmushroom.chm.pto

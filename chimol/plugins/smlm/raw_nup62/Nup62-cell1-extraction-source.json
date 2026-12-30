@@ -1,0 +1,791 @@
+{
+  "schema_version": 1,
+  "source_url": "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/563/S-BIAD563/Files/nuclear_pore_complex/201021_U2OS-Nup96-SNAP-AF647-anti-Nup62-CF660C_cell1_sml.mat",
+  "source_bytes": 2675822103,
+  "source_etag": "\"9f7dce17-5f0449b72fd00\"",
+  "network_limit_bytes": 600000000,
+  "observed_field_reader_network_bytes": 497107516,
+  "bootstrap_ranges": [
+    {
+      "filename": "Nup62-cell1-mat-prefix.bin",
+      "headers_filename": "Nup62-cell1-mat-prefix.http-headers.txt",
+      "start": 0,
+      "end_inclusive": 65535,
+      "bytes": 65536
+    },
+    {
+      "filename": "Nup62-cell1-mat-field-LLrel-range.bin",
+      "headers_filename": "Nup62-cell1-mat-field-LLrel-range.http-headers.txt",
+      "start": 1877444614,
+      "end_inclusive": 1877445637,
+      "bytes": 1024
+    },
+    {
+      "filename": "Nup62-cell1-mat-field-channel-range.bin",
+      "headers_filename": "Nup62-cell1-mat-field-channel-range.http-headers.txt",
+      "start": 92670730,
+      "end_inclusive": 92671753,
+      "bytes": 1024
+    },
+    {
+      "filename": "Nup62-cell1-mat-field-frame-continuation-range.bin",
+      "headers_filename": "Nup62-cell1-mat-field-frame-continuation-range.http-headers.txt",
+      "start": 5296,
+      "end_inclusive": 5383,
+      "bytes": 88
+    },
+    {
+      "filename": "Nup62-cell1-mat-field-frame-range.bin",
+      "headers_filename": "Nup62-cell1-mat-field-frame-range.http-headers.txt",
+      "start": 4696,
+      "end_inclusive": 5719,
+      "bytes": 1024
+    },
+    {
+      "filename": "Nup62-cell1-mat-field-locprecnm-range.bin",
+      "headers_filename": "Nup62-cell1-mat-field-locprecnm-range.http-headers.txt",
+      "start": 97784805,
+      "end_inclusive": 97785828,
+      "bytes": 1024
+    },
+    {
+      "filename": "Nup62-cell1-mat-field-locprecznm-range.bin",
+      "headers_filename": "Nup62-cell1-mat-field-locprecznm-range.http-headers.txt",
+      "start": 1830190218,
+      "end_inclusive": 1830191241,
+      "bytes": 1024
+    },
+    {
+      "filename": "Nup62-cell1-mat-field-phot-range.bin",
+      "headers_filename": "Nup62-cell1-mat-field-phot-range.http-headers.txt",
+      "start": 420198367,
+      "end_inclusive": 420199390,
+      "bytes": 1024
+    },
+    {
+      "filename": "Nup62-cell1-mat-field-xnm-range.bin",
+      "headers_filename": "Nup62-cell1-mat-field-xnm-range.http-headers.txt",
+      "start": 1721893,
+      "end_inclusive": 1722916,
+      "bytes": 1024
+    },
+    {
+      "filename": "Nup62-cell1-mat-field-ynm-range.bin",
+      "headers_filename": "Nup62-cell1-mat-field-ynm-range.http-headers.txt",
+      "start": 47848943,
+      "end_inclusive": 47849966,
+      "bytes": 1024
+    },
+    {
+      "filename": "Nup62-cell1-mat-field-znm-continuation-range.bin",
+      "headers_filename": "Nup62-cell1-mat-field-znm-continuation-range.http-headers.txt",
+      "start": 467951158,
+      "end_inclusive": 467951245,
+      "bytes": 88
+    },
+    {
+      "filename": "Nup62-cell1-mat-field-znm-range.bin",
+      "headers_filename": "Nup62-cell1-mat-field-znm-range.http-headers.txt",
+      "start": 1265612670,
+      "end_inclusive": 1265613693,
+      "bytes": 1024
+    },
+    {
+      "filename": "Nup62-cell1-mat-loc-header-range.bin",
+      "headers_filename": "Nup62-cell1-mat-loc-header-range.http-headers.txt",
+      "start": 2048931899,
+      "end_inclusive": 2048935994,
+      "bytes": 4096
+    },
+    {
+      "filename": "Nup62-cell1-mat-loc-node0-range.bin",
+      "headers_filename": "Nup62-cell1-mat-loc-node0-range.http-headers.txt",
+      "start": 1361919090,
+      "end_inclusive": 1361920113,
+      "bytes": 1024
+    },
+    {
+      "filename": "Nup62-cell1-mat-loc-node1-range.bin",
+      "headers_filename": "Nup62-cell1-mat-loc-node1-range.http-headers.txt",
+      "start": 146784435,
+      "end_inclusive": 146785458,
+      "bytes": 1024
+    },
+    {
+      "filename": "Nup62-cell1-mat-loc-node2-range.bin",
+      "headers_filename": "Nup62-cell1-mat-loc-node2-range.http-headers.txt",
+      "start": 515705861,
+      "end_inclusive": 515706884,
+      "bytes": 1024
+    },
+    {
+      "filename": "Nup62-cell1-mat-loc-node3-range.bin",
+      "headers_filename": "Nup62-cell1-mat-loc-node3-range.http-headers.txt",
+      "start": 704620406,
+      "end_inclusive": 704621429,
+      "bytes": 1024
+    },
+    {
+      "filename": "Nup62-cell1-mat-loc-node4-range.bin",
+      "headers_filename": "Nup62-cell1-mat-loc-node4-range.http-headers.txt",
+      "start": 1782619031,
+      "end_inclusive": 1782620054,
+      "bytes": 1024
+    },
+    {
+      "filename": "Nup62-cell1-mat-loc-node5-range.bin",
+      "headers_filename": "Nup62-cell1-mat-loc-node5-range.http-headers.txt",
+      "start": 894045416,
+      "end_inclusive": 894046439,
+      "bytes": 1024
+    },
+    {
+      "filename": "Nup62-cell1-mat-loc-node6-range.bin",
+      "headers_filename": "Nup62-cell1-mat-loc-node6-range.http-headers.txt",
+      "start": 1078606413,
+      "end_inclusive": 1078607436,
+      "bytes": 1024
+    },
+    {
+      "filename": "Nup62-cell1-mat-loc-node7-range.bin",
+      "headers_filename": "Nup62-cell1-mat-loc-node7-range.http-headers.txt",
+      "start": 1547310059,
+      "end_inclusive": 1547311082,
+      "bytes": 1024
+    },
+    {
+      "filename": "Nup62-cell1-mat-loc-node8-range.bin",
+      "headers_filename": "Nup62-cell1-mat-loc-node8-range.http-headers.txt",
+      "start": 1265612942,
+      "end_inclusive": 1265613965,
+      "bytes": 1024
+    },
+    {
+      "filename": "Nup62-cell1-mat-loc-node9-range.bin",
+      "headers_filename": "Nup62-cell1-mat-loc-node9-range.http-headers.txt",
+      "start": 1218367666,
+      "end_inclusive": 1218368689,
+      "bytes": 1024
+    },
+    {
+      "filename": "Nup62-cell1-mat-parameters-range.bin",
+      "headers_filename": "Nup62-cell1-mat-parameters-range.http-headers.txt",
+      "start": 2124745899,
+      "end_inclusive": 2127614338,
+      "bytes": 2868440
+    },
+    {
+      "filename": "Nup62-cell1-mat-saveloc-header-range.bin",
+      "headers_filename": "Nup62-cell1-mat-saveloc-header-range.http-headers.txt",
+      "start": 2124743187,
+      "end_inclusive": 2124747282,
+      "bytes": 4096
+    }
+  ],
+  "field_schemas_and_ranges": [
+    {
+      "field": "channel",
+      "root": 92670530,
+      "rank": 3,
+      "chunk_dimensions_including_element_size": [
+        1,
+        16364,
+        4
+      ],
+      "payload_ranges": [
+        [
+          92673658,
+          97783174
+        ]
+      ],
+      "compressed_chunk_bytes": 5070276,
+      "range_download_bytes": 5109516,
+      "data_downloaded": true,
+      "shape": [
+        1,
+        13222259
+      ],
+      "dtype": "float32",
+      "h5py_chunks": [
+        1,
+        16364
+      ],
+      "unit": null,
+      "array_sha256": "851781dee7da455cb49ece8ca02bf1ba87072ba2df0e1dfa3c505412130526b6",
+      "finite_rows": 13222259
+    },
+    {
+      "field": "class",
+      "root": 2022372696,
+      "rank": 3,
+      "chunk_dimensions_including_element_size": [
+        1,
+        16364,
+        4
+      ],
+      "payload_ranges": [
+        [
+          1988479123,
+          1988479543
+        ],
+        [
+          2022375824,
+          2031609677
+        ]
+      ],
+      "compressed_chunk_bytes": 9195033,
+      "range_download_bytes": 9234273,
+      "data_downloaded": true,
+      "shape": [
+        1,
+        13222259
+      ],
+      "dtype": "float32",
+      "h5py_chunks": [
+        1,
+        16364
+      ],
+      "unit": null,
+      "array_sha256": "19bb37617f0187e0a44bc38c818925e01bd45a14505d1c88a2ac6ba4e4a1200a",
+      "finite_rows": 13222259
+    },
+    {
+      "field": "siteID_LocMoFitGUI_2",
+      "root": 2004013424,
+      "rank": 3,
+      "chunk_dimensions_including_element_size": [
+        1,
+        16364,
+        4
+      ],
+      "payload_ranges": [
+        [
+          1362562875,
+          1362563295
+        ],
+        [
+          2004016552,
+          2013250405
+        ]
+      ],
+      "compressed_chunk_bytes": 9195033,
+      "range_download_bytes": 9234273,
+      "data_downloaded": true,
+      "shape": [
+        1,
+        13222259
+      ],
+      "dtype": "float32",
+      "h5py_chunks": [
+        1,
+        16364
+      ],
+      "unit": null,
+      "array_sha256": "19bb37617f0187e0a44bc38c818925e01bd45a14505d1c88a2ac6ba4e4a1200a",
+      "finite_rows": 13222259
+    },
+    {
+      "field": "xnm",
+      "root": 1721693,
+      "rank": 3,
+      "chunk_dimensions_including_element_size": [
+        1,
+        16364,
+        4
+      ],
+      "payload_ranges": [
+        [
+          1724821,
+          18465674
+        ],
+        [
+          18468290,
+          35200744
+        ],
+        [
+          35200744,
+          47847811
+        ]
+      ],
+      "compressed_chunk_bytes": 46083750,
+      "range_download_bytes": 46120374,
+      "data_downloaded": true,
+      "shape": [
+        1,
+        13222259
+      ],
+      "dtype": "float32",
+      "h5py_chunks": [
+        1,
+        16364
+      ],
+      "unit": "nm",
+      "array_sha256": "ff53be4f4159d058fe14423b4741a779cfcb9109e1f86292c9aeea1849a1f017",
+      "finite_rows": 13222259
+    },
+    {
+      "field": "ynm",
+      "root": 47848743,
+      "rank": 3,
+      "chunk_dimensions_including_element_size": [
+        1,
+        16364,
+        4
+      ],
+      "payload_ranges": [
+        [
+          47847811,
+          64619565
+        ],
+        [
+          64619565,
+          81372448
+        ],
+        [
+          81372448,
+          92670730
+        ]
+      ],
+      "compressed_chunk_bytes": 44780532,
+      "range_download_bytes": 44822919,
+      "data_downloaded": true,
+      "shape": [
+        1,
+        13222259
+      ],
+      "dtype": "float32",
+      "h5py_chunks": [
+        1,
+        16364
+      ],
+      "unit": "nm",
+      "array_sha256": "44d45d35e4e2c326b769d95327bc79b5c07eb927f14ac742a8245d8c44cb6182",
+      "finite_rows": 13222259
+    },
+    {
+      "field": "znm",
+      "root": 1265612758,
+      "rank": 3,
+      "chunk_dimensions_including_element_size": [
+        1,
+        16364,
+        4
+      ],
+      "payload_ranges": [
+        [
+          1265611563,
+          1282367743
+        ],
+        [
+          1282367743,
+          1299123149
+        ],
+        [
+          1299123149,
+          1314662374
+        ]
+      ],
+      "compressed_chunk_bytes": 49008209,
+      "range_download_bytes": 49050811,
+      "data_downloaded": true,
+      "shape": [
+        1,
+        13222259
+      ],
+      "dtype": "float32",
+      "h5py_chunks": [
+        1,
+        16364
+      ],
+      "unit": "nm",
+      "array_sha256": "aaff0b31d07a509291b0722c0030b659376542677f534a900bd00b06dfa09a67",
+      "finite_rows": 13222259
+    },
+    {
+      "field": "locprecnm",
+      "root": 97784605,
+      "rank": 3,
+      "chunk_dimensions_including_element_size": [
+        1,
+        16364,
+        4
+      ],
+      "payload_ranges": [
+        [
+          97783174,
+          114556025
+        ],
+        [
+          114556025,
+          131311747
+        ],
+        [
+          131311747,
+          145245768
+        ]
+      ],
+      "compressed_chunk_bytes": 47419739,
+      "range_download_bytes": 47462594,
+      "data_downloaded": true,
+      "shape": [
+        1,
+        13222259
+      ],
+      "dtype": "float32",
+      "h5py_chunks": [
+        1,
+        16364
+      ],
+      "unit": "nm",
+      "array_sha256": "ebb31be02d38ccd4edde754d020043e44ef804f0cfc74b4be8b5845f155f82f5",
+      "finite_rows": 13222259
+    },
+    {
+      "field": "locprecznm",
+      "root": 1830190018,
+      "rank": 3,
+      "chunk_dimensions_including_element_size": [
+        1,
+        16364,
+        4
+      ],
+      "payload_ranges": [
+        [
+          1830189111,
+          1846908219
+        ],
+        [
+          1846908219,
+          1863633399
+        ],
+        [
+          1863633399,
+          1877444614
+        ]
+      ],
+      "compressed_chunk_bytes": 47213170,
+      "range_download_bytes": 47255503,
+      "data_downloaded": true,
+      "shape": [
+        1,
+        13222259
+      ],
+      "dtype": "float32",
+      "h5py_chunks": [
+        1,
+        16364
+      ],
+      "unit": "nm",
+      "array_sha256": "e4c8f5199403dd682051216b5457e4ad4b2a89e3270790ac8fd068216a6adab2",
+      "finite_rows": 13222259
+    },
+    {
+      "field": "frame",
+      "root": 4872,
+      "rank": 3,
+      "chunk_dimensions_including_element_size": [
+        1,
+        8187,
+        8
+      ],
+      "payload_ranges": [
+        [
+          8000,
+          1721893
+        ]
+      ],
+      "compressed_chunk_bytes": 1638029,
+      "range_download_bytes": 1713893,
+      "data_downloaded": true,
+      "shape": [
+        1,
+        13222259
+      ],
+      "dtype": "float64",
+      "h5py_chunks": [
+        1,
+        8187
+      ],
+      "unit": null,
+      "array_sha256": "29ff375aa683501558f46f9247bcc223a2b733f09fde79a718a7998658b1f095",
+      "finite_rows": 13222259
+    },
+    {
+      "field": "phot",
+      "root": 420198167,
+      "rank": 3,
+      "chunk_dimensions_including_element_size": [
+        1,
+        16364,
+        4
+      ],
+      "payload_ranges": [
+        [
+          420197236,
+          436937660
+        ],
+        [
+          436937660,
+          453713579
+        ],
+        [
+          453713579,
+          467950798
+        ]
+      ],
+      "compressed_chunk_bytes": 47711212,
+      "range_download_bytes": 47753562,
+      "data_downloaded": true,
+      "shape": [
+        1,
+        13222259
+      ],
+      "dtype": "float32",
+      "h5py_chunks": [
+        1,
+        16364
+      ],
+      "unit": null,
+      "array_sha256": "7534e77870e2e9de6d38f75d21e388dcbb19a86d7a5d83fecb207238e58537a4",
+      "finite_rows": 13222259
+    },
+    {
+      "field": "LLrel",
+      "root": 1877444414,
+      "rank": 3,
+      "chunk_dimensions_including_element_size": [
+        1,
+        16364,
+        4
+      ],
+      "payload_ranges": [
+        [
+          1877447542,
+          1894216680
+        ],
+        [
+          1894216680,
+          1910941013
+        ],
+        [
+          1910941013,
+          1923801173
+        ]
+      ],
+      "compressed_chunk_bytes": 46314391,
+      "range_download_bytes": 46353631,
+      "data_downloaded": true,
+      "shape": [
+        1,
+        13222259
+      ],
+      "dtype": "float32",
+      "h5py_chunks": [
+        1,
+        16364
+      ],
+      "unit": null,
+      "array_sha256": "65e37e7c7d95996581eaf9dd6b647b3f8bf4126f2d7c0df23ee085719c36566c",
+      "finite_rows": 13222259
+    },
+    {
+      "field": "xnmerr",
+      "root": 1782618935,
+      "rank": 3,
+      "chunk_dimensions_including_element_size": [
+        1,
+        16364,
+        4
+      ],
+      "payload_ranges": [
+        [
+          1782622063,
+          1799374559
+        ],
+        [
+          1799374559,
+          1816105464
+        ],
+        [
+          1816105464,
+          1830189111
+        ]
+      ],
+      "compressed_chunk_bytes": 47527808,
+      "range_download_bytes": 47567048,
+      "data_downloaded": true,
+      "shape": [
+        1,
+        13222259
+      ],
+      "dtype": "float32",
+      "h5py_chunks": [
+        1,
+        16364
+      ],
+      "unit": "nm",
+      "array_sha256": "4ce93b959ce2b134d383d2f6692f5044aa6941abfc55ef14959d4df607b769d8",
+      "finite_rows": 13222259
+    },
+    {
+      "field": "ynmerr",
+      "root": 1547309875,
+      "rank": 3,
+      "chunk_dimensions_including_element_size": [
+        1,
+        16364,
+        4
+      ],
+      "payload_ranges": [
+        [
+          1547308674,
+          1564040910
+        ],
+        [
+          1564040910,
+          1580804653
+        ],
+        [
+          1580804653,
+          1594805079
+        ]
+      ],
+      "compressed_chunk_bytes": 47453779,
+      "range_download_bytes": 47496405,
+      "data_downloaded": true,
+      "shape": [
+        1,
+        13222259
+      ],
+      "dtype": "float32",
+      "h5py_chunks": [
+        1,
+        16364
+      ],
+      "unit": "nm",
+      "array_sha256": "f8c9655b31e8815798fdeaa048eabe9f3c198d7a5cf2a025f1ab986bddcf699a",
+      "finite_rows": 13222259
+    },
+    {
+      "field": "znmerr",
+      "root": 1314662174,
+      "rank": 3,
+      "chunk_dimensions_including_element_size": [
+        1,
+        16364,
+        4
+      ],
+      "payload_ranges": [
+        [
+          1314665302,
+          1331438776
+        ],
+        [
+          1331438776,
+          1348164059
+        ],
+        [
+          1348164059,
+          1361917712
+        ]
+      ],
+      "compressed_chunk_bytes": 47213170,
+      "range_download_bytes": 47252410,
+      "data_downloaded": true,
+      "shape": [
+        1,
+        13222259
+      ],
+      "dtype": "float32",
+      "h5py_chunks": [
+        1,
+        16364
+      ],
+      "unit": "nm",
+      "array_sha256": "e4c8f5199403dd682051216b5457e4ad4b2a89e3270790ac8fd068216a6adab2",
+      "finite_rows": 13222259
+    }
+  ],
+  "field_batches": [
+    [
+      "channel",
+      "class",
+      "siteID_LocMoFitGUI_2"
+    ],
+    [
+      "xnm",
+      "ynm",
+      "znm",
+      "locprecnm",
+      "locprecznm",
+      "frame",
+      "phot",
+      "LLrel"
+    ],
+    [
+      "xnmerr",
+      "ynmerr",
+      "znmerr"
+    ]
+  ],
+  "field_address_origin": "Verified /saveloc/loc hard-link addresses from the pinned source HDF5 metadata, relative to its 512-byte HDF5 base.",
+  "http_ranges_semantics": "bootstrap end_inclusive; payload_ranges [start,end) exclusive. Native production reader should parse metadata rather than generalizing these dataset-specific addresses.",
+  "reader_contract": [
+    "Pin source ETag and Content-Range total; fail if either changes.",
+    "Traverse all allocated HDF5 v1 raw-data B-tree chunks; never interpret sparse holes as measurements.",
+    "Fetch bounded/coalesced chunk spans with range and size checks. Confirm h5py chunk offsets/sizes/counts against the traversal before decoding.",
+    "Preserve float32 XYZ/uncertainties and float64 frames; CSV uses enough digits for exact original-dtype round trip.",
+    "Particle identity comes from class/siteID; raw_row_index is lineage only.",
+    "Reference fitting/pose transfer belongs to the native consumer; the I/O reader never fits or shapes target geometry."
+  ],
+  "reproduction_dependencies": [
+    "Python",
+    "numpy",
+    "h5py",
+    "scipy",
+    "curl"
+  ],
+  "production_handoff": "Audit reader/reference implementation only. Integrate first-use retrieval into the native production data-IO helper using explicit URLs/cache directory and metadata discovery.",
+  "combined_expected_sha256": "c4e11f1d0228f9d3ca2bc09a9c80e305a93df0de0d6b0607136caa827bafc970",
+  "active_export": "Nup96-Nup62-cell1_raw-channels1-2.csv",
+  "active_population": "Both original raw channels1/2 from the same loc table; no grouped CSV or nearest-centre selection.",
+  "historical_grouped_csv_diagnostic": {
+    "filename": "201021_U2OS-Nup96-SNAP-AF647-anti-Nup62-CF660C_cell1_sml.csv",
+    "source_url": "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/563/S-BIAD563/Files/nuclear_pore_complex/201021_U2OS-Nup96-SNAP-AF647-anti-Nup62-CF660C_cell1_sml.csv",
+    "bytes": 90328523,
+    "sha256": "79f1bfd5bc732389f79c2659061d0ba54e94077f09d06af5e5e39410c0271adc",
+    "selection_column": "layer",
+    "selection_value": 1
+  },
+  "export_header": [
+    "xnm",
+    "ynm",
+    "znm",
+    "frame",
+    "locprecnm",
+    "phot",
+    "LLrel",
+    "xnmerr",
+    "ynmerr",
+    "znmerr",
+    "channel",
+    "class",
+    "siteID_LocMoFitGUI_2",
+    "sitenumbers",
+    "raw_row_index"
+  ],
+  "precision_columns": [
+    "xnmerr",
+    "ynmerr",
+    "znmerr"
+  ],
+  "duplicate_precision_aliases_exported": false,
+  "deprecated_exports": [
+    "Nup62-cell1_raw-channel1_paired.csv",
+    "Nup62-cell1_raw-channel1_valid.csv",
+    "Nup62-cell1_raw-channel1_unverified.csv"
+  ],
+  "reproduction_command": "python reproduce_nup96_nup62_raw.py --output-dir <fresh-artifact-cache-directory>",
+  "reproduction_full_second_network_run_performed": false,
+  "reproduction_validation": "Reader, exporter and independent all-row verifier ran on audited source; first-use --plan and Python syntax checks pass. Fresh second ~500 MB network replay was not performed."
+}

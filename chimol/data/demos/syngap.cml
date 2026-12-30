@@ -1,0 +1,8 @@
+# title: Synaptic gap junction
+# note: 12M+ atoms in synaptic cleft (YASARA PetWorld).
+# Model of a synaptic gap from the PetWorld database.
+delete all
+load syngap_1.cif.gz
+bg_color white
+show spheres
+zoom all

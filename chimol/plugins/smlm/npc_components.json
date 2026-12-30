@@ -1,0 +1,90 @@
+{
+  "format": "chimol.npc_components/1",
+  "paper_doi": "10.1038/s41592-022-01676-z",
+  "reference_component": "Nup96",
+  "partner_sources": [
+    {
+      "component": "Elys",
+      "csv_file": "201008_U2OS-Nup96-SNAP-AF647-anti-Elys-CF660C_cell1_sml.csv",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/563/S-BIAD563/Files/nuclear_pore_complex/201008_U2OS-Nup96-SNAP-AF647-anti-Elys-CF660C_cell1_sml.csv",
+      "sha256": "c0cf226ceaa2f5d31195d737b9371ded2b9963cae951f41548e8e5aa62dd4f4d",
+      "bytes": 33584276,
+      "reference_layer": 1,
+      "target_layer": 2,
+      "color": [
+        0.6,
+        0.45,
+        0.95,
+        0.6
+      ],
+      "mapping_basis": "Archived MAT layer/channel selectors; biological reference identity inferred from paper Nup96-only fit and saved Layer1 NPC models."
+    },
+    {
+      "component": "WGA",
+      "csv_file": "201014_U2OS-Nup96-SNAP-AF647-WGA-CF680_cell1_sml.csv",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/563/S-BIAD563/Files/nuclear_pore_complex/201014_U2OS-Nup96-SNAP-AF647-WGA-CF680_cell1_sml.csv",
+      "sha256": "8017ab60181c5f358872c0d3670085c54940a7832951af00977c18e48c68e564",
+      "bytes": 10647408,
+      "reference_layer": 1,
+      "target_layer": 2,
+      "color": [
+        0.95,
+        0.35,
+        0.2,
+        0.55
+      ],
+      "mapping_basis": "Archived MAT layer/channel selectors; biological reference identity inferred from paper Nup96-only fit and saved Layer1 NPC models."
+    },
+    {
+      "component": "Nup153",
+      "csv_file": "201021_U2OS-Nup96-SNAP-AF647-anti-Nup153-CF680_cell1_sml.csv",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/563/S-BIAD563/Files/nuclear_pore_complex/201021_U2OS-Nup96-SNAP-AF647-anti-Nup153-CF680_cell1_sml.csv",
+      "sha256": "228b78b982d125b97732df382662b28398328e9a45aca956af435fd52580c828",
+      "bytes": 32062584,
+      "reference_layer": 1,
+      "target_layer": 2,
+      "color": [
+        1,
+        0.3,
+        0.65,
+        0.6
+      ],
+      "mapping_basis": "Archived MAT layer/channel selectors; biological reference identity inferred from paper Nup96-only fit and saved Layer1 NPC models."
+    },
+    {
+      "component": "Nup133",
+      "csv_file": "201113_U2OS-Nup96-SNAP-AF647-anti-Nup133-CF660C_cell1_sml.csv",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/563/S-BIAD563/Files/nuclear_pore_complex/201113_U2OS-Nup96-SNAP-AF647-anti-Nup133-CF660C_cell1_sml.csv",
+      "sha256": "5728f8cdaf8b419040f7b959b498a52485c35b8da88e661400c55460c6d58eb9",
+      "bytes": 18919618,
+      "reference_layer": 1,
+      "target_layer": 2,
+      "color": [
+        0.2,
+        0.85,
+        0.55,
+        0.6
+      ],
+      "mapping_basis": "Archived MAT layer/channel selectors; biological reference identity inferred from paper Nup96-only fit and saved Layer1 NPC models."
+    },
+    {
+      "component": "Nup62",
+      "csv_file": "Nup96-Nup62-cell1_raw-channels1-2.csv",
+      "url": "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/563/S-BIAD563/Files/nuclear_pore_complex/201021_U2OS-Nup96-SNAP-AF647-anti-Nup62-CF660C_cell1_sml.mat",
+      "sha256": "c4e11f1d0228f9d3ca2bc09a9c80e305a93df0de0d6b0607136caa827bafc970",
+      "bytes": 307499249,
+      "reference_layer": 2,
+      "target_layer": 1,
+      "selection_column": "channel",
+      "source_kind": "assigned_raw_mat_channels",
+      "color": [
+        0.1,
+        0.75,
+        1,
+        0.6
+      ],
+      "mapping_basis": "Actual raw channel2 Nup96 and channel1 Nup62 from the same /saveloc/loc table; exact shared original class/siteID ROI namespace, with no grouped-CSV or nearest-centre association.",
+      "limitation": "Assigned raw blinks, not temporal-grouped paper CSV. Unassigned channel0 excluded; no target fit/crop; original measured coordinates and precision retained."
+    }
+  ]
+}

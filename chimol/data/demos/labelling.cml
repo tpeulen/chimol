@@ -1,0 +1,24 @@
+# title: Dye labelling
+# note: Accessible volumes of two dyes, wizard-ready.
+# Labelling: where a dye's linker can actually put it.
+#
+# A dye is not a point on the atom it is attached to. Its linker is a flexible
+# chain, so the fluorophore can sit anywhere in a cloud around the attachment
+# atom that the structure does not block -- the *accessible volume* (AV).
+# Distances measured between dyes are distances between these clouds, and a
+# FRET distance is the density-weighted mean of one, which is what the marker
+# in the AV object sits on.
+#
+# The attachment atom is named the way every selection names one. `add_dye`
+# with a preset name uses the shipped dye table; the positional form spells
+# the AV model out: `AV1 <linker length> <linker width> <dye radius>`.
+load 148l.pdb
+bg_color white
+hide everything
+show cartoon, polymer
+color grey80, polymer
+# Two dyes on T4 lysozyme, one as a preset, one spelled out.
+add_dye resi 119 and name CB, Cy5
+add_dye resi 44 and name CB, AV1 20 4.5 3.5
+orient
+zoom

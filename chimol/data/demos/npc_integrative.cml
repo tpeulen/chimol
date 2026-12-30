@@ -1,0 +1,26 @@
+# title: NPC (six-component 3D SMLM averages + human integrative scaffold)
+# note: Nup96, Nup133, Nup62, Nup153, ELYS and WGA densities with human 7R5J assembly 1.
+#
+# The density is computed from measured xyz and localization precisions by
+# IMP.bff's selective particle average. Full rigid particle fits,
+# equal particle weights, explicit source pore IDs and particle half maps are
+# recorded in npc_average.json. Measured localizations are registered by the
+# LocMoFit observation likelihood to the modeled Nup96 terminal proxies. The
+# fixed reference has known eightfold symmetry; no localization is duplicated,
+# snapped, scaled or replaced by a reference position. This is reference-assisted
+# averaging, not a symmetry-free de novo reconstruction.
+#
+# The displayed human 7R5J integrative scaffold is assembled with its exact
+# deposited operators and centered on the pore axis/Nup96 terminal midplane.
+# Partner-channel poses come only from their paired Nup96 reference; target
+# positions/uncertainty are preserved, with no target fitting or radial crop.
+# The acquisitions are independent pairs, not one simultaneous six-color pore.
+# WGA is a stain, not one protein. Nup62 uses explicitly assigned raw channels
+# from the same saved MAT because the CSV exports contain duplicate/mixed colors.
+# Those blinks are not temporally grouped, so this is not exact Fig. 4 reproduction.
+# The model has not been structurally refined against these measurements.
+# `smlm_average npc_localizations.smlm.npz, my_average, , npc_human_scaffold.ihm.npz`
+# recomputes reference-assisted averaging (full angular search by default);
+# the cached MRC is the same native result reused for subsequent viewing.
+delete all
+smlm_npc

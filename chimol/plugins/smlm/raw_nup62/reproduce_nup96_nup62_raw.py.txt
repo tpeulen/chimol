@@ -1,0 +1,55 @@
+"""Portable first-use reference I/O workflow; no developer paths or grouped CSV.
+
+Call with --output-dir for a fresh artifact/cache directory. --plan performs
+no downloads. Production native IO can implement the same pinned-range and
+chunk-coverage contract from the adjacent source descriptor.
+"""
+import argparse
+import hashlib
+import json
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parent
+parser=argparse.ArgumentParser()
+parser.add_argument('--source-config',type=Path,default=ROOT/'Nup62-cell1-extraction-source.json')
+parser.add_argument('--output-dir',type=Path)
+parser.add_argument('--plan',action='store_true')
+args=parser.parse_args()
+config=json.loads(args.source_config.read_text())
+estimate=config['observed_field_reader_network_bytes']+sum(x['bytes'] for x in config['bootstrap_ranges'])
+assert estimate<=config['network_limit_bytes']
+if args.plan:
+    print(json.dumps({'source_url':config['source_url'],'estimated_network_bytes':estimate,
+                      'network_limit_bytes':config['network_limit_bytes'],
+                      'grouped_csv_required':False,'whole_mat_download_required':False,
+                      'batches':config['field_batches']},indent=2))
+    sys.exit(0)
+assert args.output_dir is not None,'Specify --output-dir for generated artifacts.'
+destination=args.output_dir.resolve();destination.mkdir(parents=True,exist_ok=True)
+assert destination!=ROOT,'Use a separate first-use output/cache directory.'
+for item in config['bootstrap_ranges']:
+    path=destination/item['filename'];header=destination/item['headers_filename']
+    assert path.parent==destination and header.parent==destination
+    if not path.exists():
+        subprocess.run(['curl','--silent','--show-error','--fail','--location',
+                        '--connect-timeout','20','--max-time','120','--max-filesize',str(item['bytes']),
+                        '--range',f"{item['start']}-{item['end_inclusive']}",
+                        '--header','If-Match: '+config['source_etag'],
+                        '--dump-header',str(header),'--output',str(path),config['source_url']],check=True)
+    text=header.read_text();match=re.search(r'Content-Range: bytes (\d+)-(\d+)/(\d+)',text,re.I)
+    assert match and tuple(map(int,match.groups()))==(item['start'],item['end_inclusive'],config['source_bytes'])
+    assert re.search(r'ETag:\s*(\S+)',text,re.I)[1]==config['source_etag']
+    assert path.stat().st_size==item['bytes']
+scripts=['extract_nup62_ranges.py','export_nup96_nup62_raw.py','verify_nup96_nup62_raw.py']
+for filename in scripts:shutil.copy2(ROOT/(filename+'.txt'),destination/filename)
+for fields in config['field_batches']:
+    subprocess.run([sys.executable,str(destination/scripts[0]),*fields],check=True)
+subprocess.run([sys.executable,str(destination/scripts[1])],check=True)
+subprocess.run([sys.executable,str(destination/scripts[2])],check=True)
+quality=json.loads((destination/'Nup96-Nup62-cell1-raw-export-quality.json').read_text())
+assert quality['sha256']==config['combined_expected_sha256'],'Reproduction differs from audited source export.'
+print('VERIFIED REPRODUCTION '+str(destination/quality['filename']),flush=True)
