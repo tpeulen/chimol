@@ -1,5 +1,20 @@
 # Chimol — a highly opinionated 3D viewer for ChiSurf
 
+## ▶ [Use it now in your browser](https://tpeulen.github.io/chimol/) – nothing to install
+
+[![ChiMOL running in a browser](docs/images/browser.png)](https://tpeulen.github.io/chimol/)
+
+**Click the picture: ChiMOL opens at <https://tpeulen.github.io/chimol/>.** It is
+ChiMOL itself, run in the page by Pyodide; only calculations with IMP.bff (accessible volumes of
+dyes) need the installed version. The first start downloads about 40 MB.
+
+- **Open a structure:** type `fetch 1crn`, or drop a file on the view.
+- **See what it can do:** the **Demo** menu, or `help` for the commands.
+- **Your files stay on your computer.** There is no server that receives them.
+- **You need** a browser with WebGPU, for example a current Chrome or Edge.
+
+## What it is
+
 Chimol is ChiSurf's molecular viewer (class name `Viewer`). It is
 deliberately opinionated, and it borrows from three places on purpose:
 **ChimeraX** for how a viewer should handle volumes, surfaces and large
