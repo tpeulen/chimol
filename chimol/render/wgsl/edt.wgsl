@@ -54,7 +54,9 @@ fn voxel_of(line: u32, q: u32) -> u32 {
 
 @compute @workgroup_size(64)
 fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
-    let line = gid.x + gid.y * 4194240u;  // rows of 65535 workgroups of 64
+    // `gid.x` alone. With `gid.y` in the sum the software renderer of Windows Server 2022
+    // gives wrong distances for 44 % of the voxels (measured 2026-12-30; Windows 2025 is right).
+    let line = gid.x;
     if (line >= edt.lines) {
         return;
     }

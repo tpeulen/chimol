@@ -61,8 +61,7 @@ def workgroups(count: int) -> tuple[int, int]:
     An axis takes 65535 workgroups at most, which is 4.2 million items: the voxels of a
     large surface and the pixels of a 4K picture are more. The shader's index is
     ``gid.x + gid.y * 4194240u`` (a full row; there is a second row only after a full one),
-    and it returns past its own count. Not ``num_workgroups``: with DirectX a shader that
-    read it calculated wrong distances (Windows, 2026-12-30).
+    and it returns past its own count.
     """
     groups = max((int(count) + WORKGROUP - 1) // WORKGROUP, 1)
     across = min(groups, 65535)
@@ -1232,6 +1231,9 @@ def distance_transform_edt(mask, resident=False):
     if _declines(count, _EDT_MIN_VOXELS) or count == 0:
         return None
 
+    if count // min(dims) > 65535 * WORKGROUP:
+        return None  # more lines than one row of workgroups has (over 4 million)
+
     dev = device()
     usage = (wgpu.BufferUsage.STORAGE | wgpu.BufferUsage.COPY_SRC
              | wgpu.BufferUsage.COPY_DST)
@@ -1288,7 +1290,7 @@ def distance_transform_edt(mask, resident=False):
             pass_ = encoder.begin_compute_pass()
             pass_.set_pipeline(pipeline)
             pass_.set_bind_group(0, group)
-            pass_.dispatch_workgroups(*workgroups(axis_lines))
+            pass_.dispatch_workgroups(max((axis_lines + WORKGROUP - 1) // WORKGROUP, 1))
             pass_.end()
         dev.queue.submit([encoder.finish()])
 
