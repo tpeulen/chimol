@@ -496,7 +496,9 @@ class VolIndex:
                 raise ValueError(
                     f".tomo version {version} > {VOL_VERSION}; the "
                     "container is newer than this reader -- update chimol")
-            table = _map_index(reader.data(NAME_INDEX))
+            # A copy: an array into the mapped file would keep it open after `close`,
+            # and Windows deletes or replaces no open file.
+            table = np.array(_map_index(reader.data(NAME_INDEX)))
             if table.dtype == VOL_INDEX_ROW_V1:
                 # v1: one implicit channel and timepoint. Translated here
                 # rather than special-cased at every caller -- the draw

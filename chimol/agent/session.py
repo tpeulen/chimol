@@ -82,8 +82,8 @@ class Result:
                 "elapsed": round(self.elapsed, 4)}
 
 
-#: Path-like tokens in a message: absolute, ``~``, or relative with a suffix.
-_PATH = re.compile(r"""(?:(?<=\s)|^|(?<=[:'"(]))((?:/|~/)[^\s'"(),;]+|[\w.\-/]+\.[A-Za-z0-9]{2,6})""")
+#: Path-like tokens in a message: absolute (``C:\\`` too), ``~``, or relative with a suffix.
+_PATH = re.compile(r"""(?:(?<=\s)|^|(?<=[:'"(]))((?:/|~/|[A-Za-z]:[\\/])[^\s'"(),;]+|[\w.\-/]+\.[A-Za-z0-9]{2,6})""")
 
 
 def written_files(messages: list[str], since: float, cwd: Path | None = None) -> list[str]:

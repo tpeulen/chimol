@@ -326,6 +326,13 @@ def test_run_reports_the_files_it_wrote(sink, tmp_path):
     assert all(Path(f).is_absolute() for f in r.files)
 
 
+def test_paths_of_windows_are_paths():
+    from chimol.agent.session import _PATH
+
+    assert _PATH.findall(r"saved C:\Users\me\m.pdb and D:/out/n.cif") == [
+        r"C:\Users\me\m.pdb", "D:/out/n.cif"]
+
+
 def test_unwritable_molecular_formats_are_refused_not_mislabelled(sink, tmp_path):
     for ext in ("sdf", "mol2", "gro"):
         r = sink.run(f"save {tmp_path}/m.{ext}")

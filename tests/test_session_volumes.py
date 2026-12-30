@@ -10,8 +10,6 @@ stops, channel, timepoint).
 """
 from __future__ import annotations
 
-import gc
-
 import numpy as np
 import pytest
 
@@ -89,13 +87,20 @@ def test_sessions_remember_volumes(viewer, tomo, tmp_path):
     assert viewer._test_sink.volumes[-1] == [view]
 
 
+def test_a_closed_volume_lets_go_of_its_file(viewer, tomo):
+    """Even while something still holds the view: Windows deletes no open file."""
+    viewer.open_volume(tomo, fit_camera=False)
+    held = viewer.volume
+    mapped = held.index.reader._map
+    viewer.reset_session()
+    assert mapped.closed and held is not None
+
+
 def test_a_missing_volume_is_a_named_skip(viewer, tomo, tmp_path):
     viewer.open_volume(tomo, fit_camera=False)
     path = tmp_path / "gone.cms"
     save_session(viewer, path)
     viewer.reset_session()
-    viewer._test_sink.volumes.clear()            # Windows deletes no file that is still open
-    gc.collect()
     tomo.unlink()                                # the container is gone
     loaded = load_session(viewer, path)
     # the session still loaded (empty), and did not raise

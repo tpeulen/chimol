@@ -347,8 +347,10 @@ def test_probe_measures_the_device_not_the_cache(tmp_path):
     # NVMe picks lz4, the worst of the three on a slow device.
     from chimol.render.chm import default_codec
 
-    assert probe_read_mbps("/proc/nonexistent/deep/x") is None
-    assert default_codec("/proc/nonexistent/deep/x") in ("zstd", "")
+    (tmp_path / "file").write_text("no folder")
+    nowhere = tmp_path / "file" / "deep" / "x"
+    assert probe_read_mbps(nowhere) is None
+    assert default_codec(nowhere) in ("zstd", "")
 
 
 def test_a_coarser_level_has_bigger_stand_ins(tmp_path):

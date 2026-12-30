@@ -84,12 +84,14 @@ jobs:
         run: |
           python -m pip install "emtk @ git+https://github.com/tpeulen/emtk.git@${{ vars.EMTK_REF || 'main' }}"
           python -m pip install -e ".[test]"
+      - name: Fetch the data git does not carry
+        run: python tools/data_registry.py --fetch --cache "$env:RUNNER_TEMP/chimol-data"
       # DirectX with the software renderer of Windows.
       - name: Run tests
         shell: bash
         run: |
           ls tests/test_*.py | awk "NR % 4 == ${{ matrix.part }} - 1" > part.txt
-          python -m pytest -q $(cat part.txt)
+          python -m pytest -q --basetemp="$RUNNER_TEMP/t" $(cat part.txt)
 
   no-large-files:
     name: nothing large reaches a commit
