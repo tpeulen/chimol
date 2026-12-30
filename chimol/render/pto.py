@@ -1,4 +1,4 @@
-# Vendored from https://github.com/tpeulen/ptolib python/ptolib/pto.py -- eafbc4b (eafbc4be444fc8f090569b49804bb9a9f17950bb).
+# Vendored from https://github.com/tpeulen/ptolib python/ptolib/pto.py -- v0.5.0 (a2fe41f59a3004ff9308a06111f6c6d9764c353d).
 # Do not edit here: fix upstream and re-run scripts/vendor_py.sh.
 # SPDX-License-Identifier: MIT
 """PTO, Portable Tagged Objects: the reference implementation in Python.
